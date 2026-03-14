@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CrestTop – Flowing Peace</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0d1f2d;--mid:#1a2e3d;--accent:#c8a96e;--gold:#e8c98e;--peace:#a8d5c2;--white:#fdfaf6;--online:#4ade80;--busy:#fbbf24;--offline:#6b7280;--danger:#f87171;--blue:#60a5fa}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:#060e14;color:var(--white);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(200,169,110,0.1) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 80% 80%,rgba(168,213,194,0.07) 0%,transparent 60%);pointer-events:none;z-index:0}
+.app{position:relative;z-index:10;width:100%;max-width:390px;height:100vh;max-height:780px;background:var(--mid);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 80px rgba(0,0,0,0.8)}
+@media(min-width:500px){.app{border-radius:40px;border:1.5px solid rgba(200,169,110,0.25);box-shadow:0 0 0 8px rgba(13,31,45,0.8),0 0 0 10px rgba(200,169,110,0.1),0 40px 80px rgba(0,0,0,0.8)}}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity 0.4s ease;overflow:hidden}
+.screen.active{opacity:1;pointer-events:all}
+
+/* SPLASH */
+#splash{background:linear-gradient(170deg,#0d1f2d 0%,#091520 100%);align-items:center;justify-content:center}
+.splash-bg{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 300'%3E%3Cpath fill='%230a1c29' d='M0,300 L0,200 L80,100 L160,160 L220,60 L280,140 L320,80 L390,160 L390,300Z'/%3E%3C/svg%3E") bottom/cover no-repeat}
+.splash-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;animation:rise 1.2s ease forwards}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.logo-wrap{position:relative;width:100px;height:100px}
+.logo-glow{position:absolute;inset:-20px;background:radial-gradient(circle,rgba(200,169,110,0.3) 0%,transparent 70%);animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.2);opacity:1}}
+.logo-svg{width:100%;height:100%}
+.app-name{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;letter-spacing:4px;background:linear-gradient(135deg,var(--gold),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tagline{font-size:12px;color:var(--peace);letter-spacing:5px;text-transform:uppercase;font-weight:300}
+.splash-verse{position:absolute;bottom:80px;font-size:11px;color:rgba(255,255,255,0.3);font-style:italic;text-align:center;padding:0 40px;animation:fadeIn 2s 1.5s forwards;opacity:0}
+.splash-mode-row{position:absolute;bottom:24px;display:flex;gap:10px;width:100%;justify-content:center;animation:fadeIn 2s 2s forwards;opacity:0}
+.mode-btn{padding:8px 20px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all 0.2s}
+.mode-btn.client{background:linear-gradient(135deg,var(--accent),#b8924a);color:#0d1f2d}
+.mode-btn.counselor{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8)}
+@keyframes fadeIn{to{opacity:1}}
+
+/* FEELING */
+#feeling{background:linear-gradient(170deg,#0f2233 0%,#0d1f2d 100%);padding:50px 22px 28px;overflow-y:auto}
+.screen-title{font-family:'Playfair Display',serif;font-size:26px;line-height:1.3;margin-bottom:6px}
+.screen-title span{color:var(--accent);font-style:italic}
+.screen-sub{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:24px}
+.feeling-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.feeling-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px 12px;cursor:pointer;transition:all 0.25s;text-align:center}
+.feeling-card.selected,.feeling-card:active{background:rgba(200,169,110,0.12);border-color:rgba(200,169,110,0.45);transform:translateY(-2px)}
+.feeling-emoji{font-size:26px;margin-bottom:7px}
+.feeling-label{font-size:12px;color:rgba(255,255,255,0.7);font-weight:500}
+.lang-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:8px}
+.lang-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.lang-chip{padding:6px 14px;border-radius:20px;font-size:11px;border:1px solid rgba(168,213,194,0.25);color:var(--peace);background:rgba(168,213,194,0.05);cursor:pointer;transition:all 0.2s}
+.lang-chip.active{background:rgba(168,213,194,0.18);border-color:var(--peace);font-weight:600}
+.cta-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--accent),#b8924a);border:none;border-radius:16px;color:#0d1f2d;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all 0.2s;text-transform:uppercase;margin-bottom:10px}
+.cta-btn.sec{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);text-transform:none;font-weight:500;letter-spacing:0}
+.cta-btn:active{transform:scale(0.98)}
+
+/* SHARED HEAD */
+.screen-head{padding:44px 18px 14px;background:linear-gradient(180deg,rgba(200,169,110,0.06) 0%,transparent 100%);border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:12px;flex-shrink:0}
+.back-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0}
+.head-title{font-family:'Playfair Display',serif;font-size:18px}
+.head-sub{font-size:11px;color:rgba(255,255,255,0.35);margin-top:1px}
+
+/* HOME */
+#home{background:linear-gradient(170deg,#0f2233 0%,#0d1f2d 100%)}
+.home-head{padding:50px 22px 18px;background:linear-gradient(180deg,rgba(200,169,110,0.06) 0%,transparent 100%);border-bottom:1px solid rgba(255,255,255,0.05);flex-shrink:0}
+.user-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.user-greet{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:1px;text-transform:uppercase}
+.user-name{font-family:'Playfair Display',serif;font-size:20px}
+.bell{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;position:relative}
+.bell::after{content:'';position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--accent);border-radius:50%;border:1.5px solid var(--mid)}
+.verse-card{background:linear-gradient(135deg,rgba(200,169,110,0.13),rgba(168,213,194,0.07));border:1px solid rgba(200,169,110,0.18);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.verse-icon{font-size:28px}
+.verse-text{font-family:'Playfair Display',serif;font-size:12px;font-style:italic;color:rgba(255,255,255,0.8);line-height:1.5}
+.verse-ref{font-size:10px;color:var(--accent);margin-top:3px;letter-spacing:1px}
+.home-scroll{flex:1;overflow-y:auto;padding:16px 22px 80px;scrollbar-width:none}
+.home-scroll::-webkit-scrollbar{display:none}
+.sec-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.28);margin:16px 0 10px}
+.module-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod-card{border-radius:16px;padding:16px 14px;cursor:pointer;transition:all 0.2s;border:1px solid rgba(255,255,255,0.05)}
+.mod-card:active{transform:scale(0.97)}
+.mod-card.prayer{background:linear-gradient(135deg,rgba(200,169,110,0.18),rgba(200,169,110,0.04))}
+.mod-card.counsel{background:linear-gradient(135deg,rgba(168,213,194,0.18),rgba(168,213,194,0.04))}
+.mod-card.teens{background:linear-gradient(135deg,rgba(147,112,219,0.18),rgba(147,112,219,0.04))}
+.mod-card.marriage{background:linear-gradient(135deg,rgba(255,182,193,0.18),rgba(255,182,193,0.04))}
+.mod-card.live{background:linear-gradient(135deg,rgba(74,222,128,0.18),rgba(74,222,128,0.04))}
+.mod-card.music{background:linear-gradient(135deg,rgba(96,165,250,0.18),rgba(96,165,250,0.04))}
+.mod-icon{font-size:24px;margin-bottom:9px}
+.mod-name{font-size:13px;font-weight:600;margin-bottom:3px}
+.mod-desc{font-size:10px;color:rgba(255,255,255,0.38);line-height:1.4}
+
+/* AI COUNSEL */
+#counsel{background:linear-gradient(170deg,#0f2233 0%,#0d1f2d 100%)}
+.chat-area{flex:1;overflow-y:auto;padding:16px 16px 0;scrollbar-width:none;display:flex;flex-direction:column;gap:12px}
+.chat-area::-webkit-scrollbar{display:none}
+.msg{max-width:82%;padding:12px 14px;border-radius:18px;font-size:13px;line-height:1.6;animation:msgIn 0.3s ease forwards}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.msg.ai{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.08);border-radius:18px 18px 18px 4px;align-self:flex-start}
+.msg.user{background:linear-gradient(135deg,rgba(200,169,110,0.3),rgba(200,169,110,0.15));border:1px solid rgba(200,169,110,0.3);border-radius:18px 18px 4px 18px;color:var(--white);align-self:flex-end}
+.msg.system{background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.2);border-radius:12px;color:rgba(255,255,255,0.75);align-self:center;text-align:center;font-size:12px;max-width:92%;padding:10px 14px}
+.typing{display:flex;gap:5px;align-items:center;padding:12px 16px;background:rgba(255,255,255,0.07);border-radius:18px 18px 18px 4px;align-self:flex-start;width:fit-content}
+.typing span{width:7px;height:7px;background:var(--peace);border-radius:50%;animation:bounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+/* AI Recommendation Card */
+.rec-card{background:linear-gradient(135deg,rgba(168,213,194,0.12),rgba(200,169,110,0.08));border:1px solid rgba(168,213,194,0.25);border-radius:16px;padding:14px;margin:0 16px 8px;animation:msgIn 0.3s ease forwards}
+.rec-header{font-size:11px;color:var(--peace);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.rec-counselor{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rec-av{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(200,169,110,0.3),rgba(168,213,194,0.2));display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid rgba(200,169,110,0.2);position:relative;flex-shrink:0}
+.rec-av-dot{position:absolute;bottom:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:var(--online);border:2px solid var(--mid)}
+.rec-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.rec-role{font-size:11px;color:var(--accent)}
+.rec-reason{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;margin-bottom:12px;font-style:italic}
+.rec-btns{display:flex;gap:8px}
+.rec-btn{flex:1;padding:9px 8px;border-radius:11px;border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s}
+.rec-btn.pri{background:linear-gradient(135deg,var(--accent),#b8924a);color:#0d1f2d}
+.rec-btn.sec{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6)}
+.chat-input-wrap{padding:12px 16px 24px;background:rgba(13,31,45,0.8);border-top:1px solid rgba(255,255,255,0.05);display:flex;gap:10px;align-items:flex-end;flex-shrink:0}
+.chat-input{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:10px 16px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;resize:none;max-height:100px;line-height:1.5}
+.chat-input::placeholder{color:rgba(255,255,255,0.3)}
+.send-btn{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#b8924a);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all 0.2s}
+.send-btn:active{transform:scale(0.92)}
+
+/* AI INTAKE FORM */
+#intake{background:linear-gradient(170deg,#0f2233 0%,#0d1f2d 100%);overflow-y:auto}
+.intake-scroll{flex:1;overflow-y:auto;padding:16px 20px 80px;scrollbar-width:none}
+.intake-scroll::-webkit-scrollbar{display:none}
+.intake-note{background:rgba(168,213,194,0.08);border:1px solid rgba(168,213,194,0.2);border-radius:14px;padding:14px;margin-bottom:20px;font-size:12px;color:rgba(255,255,255,0.65);line-height:1.6}
+.intake-note strong{color:var(--peace)}
+.intake-q{margin-bottom:18px}
+.intake-qlabel{font-size:12px;font-weight:600;color:var(--white);margin-bottom:8px}
+.intake-options{display:flex;flex-wrap:wrap;gap:7px}
+.intake-opt{padding:7px 14px;border-radius:20px;font-size:11px;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.04);cursor:pointer;transition:all 0.2s}
+.intake-opt.selected{background:rgba(200,169,110,0.15);border-color:rgba(200,169,110,0.45);color:var(--accent);font-weight:600}
+.intake-textarea{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:10px 14px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;resize:none;height:80px;line-height:1.5;margin-top:4px}
+.intake-textarea::placeholder{color:rgba(255,255,255,0.25)}
+
+/* LIVE COUNSELORS */
+#counselors{background:linear-gradient(170deg,#0f2233 0%,#0d1f2d 100%)}
+.filter-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:0 18px 14px;flex-shrink:0}
+.filter-row::-webkit-scrollbar{display:none}
+.f-chip{padding:6px 14px;border-radius:20px;font-size:11px;white-space:nowrap;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.04);cursor:pointer;transition:all 0.2s;flex-shrink:0}
+.f-chip.active{background:rgba(200,169,110,0.15);border-color:rgba(200,169,110,0.5);color:var(--accent);font-weight:600}
+.c-scroll{flex:1;overflow-y:auto;padding:0 16px 80px;scrollbar-width:none}
+.c-scroll::-webkit-scrollbar{display:none}
+.legend{display:flex;gap:14px;margin-bottom:12px;padding-top:4px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,0.35)}
+.leg-dot{width:7px;height:7px;border-radius:50%}
+.recommended-label{display:inline-flex;align-items:center;gap:5px;background:rgba(200,169,110,0.12);border:1px solid rgba(200,169,110,0.3);border-radius:20px;padding:3px 10px;font-size:10px;color:var(--accent);font-weight:600;margin-bottom:8px}
+.c-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:18px;padding:15px;margin-bottom:10px;cursor:pointer;transition:all 0.25s}
+.c-card.open{background:rgba(200,169,110,0.07);border-color:rgba(200,169,110,0.25)}
+.c-card.ai-recommended{border-color:rgba(200,169,110,0.35);background:rgba(200,169,110,0.06)}
+.c-top{display:flex;gap:11px;align-items:flex-start}
+.av-wrap{position:relative;flex-shrink:0}
+.av{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,rgba(200,169,110,0.25),rgba(168,213,194,0.15));display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid rgba(200,169,110,0.15)}
+.s-dot{position:absolute;bottom:-2px;right:-2px;width:12px;height:12px;border-radius:50%;border:2px solid var(--mid)}
+.s-dot.on{background:var(--online)}.s-dot.busy{background:var(--busy)}.s-dot.off{background:var(--offline)}
+.c-info{flex:1}
+.c-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.c-role{font-size:11px;color:var(--accent);margin-bottom:5px;font-weight:500}
+.c-tags{display:flex;flex-wrap:wrap;gap:4px}
+.c-tag{padding:2px 7px;border-radius:8px;font-size:9px;background:rgba(168,213,194,0.08);border:1px solid rgba(168,213,194,0.18);color:var(--peace)}
+.c-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.s-label{font-size:10px;font-weight:600}
+.s-label.on{color:var(--online)}.s-label.busy{color:var(--busy)}.s-label.off{color:var(--offline)}
+.c-rating{font-size:11px;color:var(--accent)}
+.c-rate{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px}
+.c-details{margin-top:13px;padding-top:13px;border-top:1px solid rgba(255,255,255,0.06);display:none}
+.c-card.open .c-details{display:block}
+.d-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.d-row:last-of-type{border:none}
+.d-icon{font-size:15px;width:26px;text-align:center;flex-shrink:0;margin-top:1px}
+.d-label{font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.d-val{font-size:12px;color:rgba(255,255,255,0.75);line-height:1.5}
+.d-val a{color:var(--accent);text-decoration:none}
+.pay-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.25);border-radius:20px;padding:4px 10px;font-size:11px;color:var(--blue);font-weight:600}
+.btn-row{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.c-btn{flex:1;min-width:80px;padding:10px 8px;border-radius:11px;border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:5px}
+.c-btn.pri{background:linear-gradient(135deg,var(--accent),#b8924a);color:#0d1f2d}
+.c-btn.sec{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.55)}
+.c-btn.ref{background:rgba(168,213,194,0.12);border:1px solid rgba(168,213,194,0.3);color:var(--peace)}
+.c-btn.pay{background:rgba(96,165,250,0.12);border:1px solid rgba(96,165,250,0.3);color:var(--blue)}
+
+/* COUNSELOR DASHBOARD */
+#dashboard{background:linear-gradient(170deg,#0a1520 0%,#0d1f2d 100%)}
+.dash-scroll{flex:1;overflow-y:auto;padding:16px 18px 80px;scrollbar-width:none}
+.dash-scroll::-webkit-scrollbar{display:none}
+.dash-stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+.stat-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:12px 10px;text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--accent)}
+.stat-label{font-size:9px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+.ref-item{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:14px;margin-bottom:10px;transition:all 0.2s}
+.ref-item.pending{border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.04)}
+.ref-item.active-session{border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.04)}
+.ref-item.completed{border-color:rgba(107,114,128,0.3)}
+.ref-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.ref-client{font-size:13px;font-weight:600}
+.ref-time{font-size:10px;color:rgba(255,255,255,0.35)}
+.ref-status{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px}
+.ref-status.pending{background:rgba(251,191,36,0.15);color:var(--busy)}
+.ref-status.active{background:rgba(74,222,128,0.15);color:var(--online)}
+.ref-status.completed{background:rgba(107,114,128,0.15);color:var(--offline)}
+.ref-notes{font-size:11px;color:rgba(255,255,255,0.5);line-height:1.5;margin-bottom:10px;font-style:italic;background:rgba(255,255,255,0.03);border-radius:8px;padding:8px}
+.ref-actions{display:flex;gap:7px;flex-wrap:wrap}
+.ref-action-btn{padding:7px 12px;border-radius:10px;border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s}
+.ref-action-btn.accept{background:rgba(74,222,128,0.2);border:1px solid rgba(74,222,128,0.4);color:var(--online)}
+.ref-action-btn.decline{background:rgba(248,113,113,0.12);border:1px solid rgba(248,113,113,0.3);color:var(--danger)}
+.ref-action-btn.chat{background:linear-gradient(135deg,var(--accent),#b8924a);color:#0d1f2d}
+.ref-action-btn.notes{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6)}
+.earnings-card{background:linear-gradient(135deg,rgba(200,169,110,0.15),rgba(200,169,110,0.04));border:1px solid rgba(200,169,110,0.25);border-radius:16px;padding:16px;margin-bottom:16px}
+.earnings-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.earnings-title{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.earnings-badge{font-size:10px;background:rgba(200,169,110,0.15);border:1px solid rgba(200,169,110,0.3);color:var(--accent);padding:3px 8px;border-radius:10px}
+.earnings-amount{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--white);margin-bottom:4px}
+.earnings-sub{font-size:11px;color:rgba(255,255,255,0.4)}
+.earnings-note{font-size:11px;color:rgba(255,255,255,0.35);margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);line-height:1.5}
+.session-notes-modal{position:absolute;inset:0;background:rgba(0,0,0,0.75);z-index:300;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.session-notes-modal.show{opacity:1;pointer-events:all}
+.notes-sheet{background:linear-gradient(170deg,#1a2e3d,#0d1f2d);border-radius:24px 24px 0 0;padding:24px 20px 36px;width:100%;max-height:75vh;overflow-y:auto;transform:translateY(100%);transition:transform 0.4s ease;border-top:1px solid rgba(200,169,110,0.2)}
+.session-notes-modal.show .notes-sheet{transform:translateY(0)}
+.notes-handle{width:40px;height:4px;background:rgba(255,255,255,0.2);border-radius:2px;margin:0 auto 20px}
+
+/* MUSIC */
+#music{background:linear-gradient(170deg,#0a1520 0%,#0d1f2d 100%)}
+.music-scroll{flex:1;overflow-y:auto;padding:16px 18px 80px;scrollbar-width:none}
+.music-scroll::-webkit-scrollbar{display:none}
+.now-playing{background:linear-gradient(135deg,rgba(96,165,250,0.15),rgba(168,213,194,0.08));border:1px solid rgba(96,165,250,0.2);border-radius:20px;padding:20px;margin-bottom:20px;text-align:center}
+.disc-wrap{position:relative;width:100px;height:100px;margin:0 auto 14px}
+.disc{width:100px;height:100px;border-radius:50%;background:conic-gradient(from 0deg,#1a2e3d,#c8a96e,#a8d5c2,#1a2e3d,#c8a96e);display:flex;align-items:center;justify-content:center;border:3px solid rgba(200,169,110,0.3)}
+.disc.spinning{animation:spin 3s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.disc-center{width:28px;height:28px;border-radius:50%;background:var(--mid);border:2px solid rgba(200,169,110,0.4);display:flex;align-items:center;justify-content:center;font-size:12px}
+.track-title{font-family:'Playfair Display',serif;font-size:16px;margin-bottom:4px}
+.track-sub{font-size:11px;color:rgba(255,255,255,0.4)}
+.progress-bar{height:3px;background:rgba(255,255,255,0.1);border-radius:2px;margin:14px 0 8px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--peace));border-radius:2px;width:0%;transition:width 0.5s linear}
+.time-row{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,0.3);margin-bottom:14px}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:20px}
+.ctrl-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all 0.2s}
+.ctrl-btn.play-pause{width:52px;height:52px;background:linear-gradient(135deg,var(--accent),#b8924a);border:none;font-size:20px}
+.ctrl-btn:active{transform:scale(0.92)}
+.track-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;margin-bottom:8px;cursor:pointer;transition:all 0.2s}
+.track-item.active{background:rgba(200,169,110,0.1);border-color:rgba(200,169,110,0.25)}
+.track-num{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(255,255,255,0.4);flex-shrink:0}
+.track-item.active .track-num{background:var(--accent);color:#0d1f2d;font-weight:700}
+.track-info{flex:1}
+.track-name{font-size:13px;font-weight:500;margin-bottom:2px}
+.track-lang{font-size:10px;color:rgba(255,255,255,0.35)}
+.track-dur{font-size:11px;color:rgba(255,255,255,0.3);flex-shrink:0}
+
+/* PRAYER */
+#prayer{background:linear-gradient(170deg,#0f2233 0%,#0d1f2d 100%)}
+.p-scroll{flex:1;overflow-y:auto;padding:16px 18px 80px;scrollbar-width:none}
+.p-scroll::-webkit-scrollbar{display:none}
+.p-card{border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all 0.2s}
+.p-card:active{transform:scale(0.98)}
+.p-card.gold{background:linear-gradient(135deg,rgba(200,169,110,0.15),rgba(200,169,110,0.04));border-color:rgba(200,169,110,0.2)}
+.p-card.teal{background:linear-gradient(135deg,rgba(168,213,194,0.15),rgba(168,213,194,0.04));border-color:rgba(168,213,194,0.2)}
+.p-card.purple{background:linear-gradient(135deg,rgba(147,112,219,0.15),rgba(147,112,219,0.04));border-color:rgba(147,112,219,0.2)}
+.p-icon{font-size:28px;margin-bottom:10px}
+.p-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.p-desc{font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5}
+.p-count{font-size:10px;color:var(--accent);margin-top:6px}
+
+/* MODAL */
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.7);z-index:200;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.modal-sheet{background:linear-gradient(170deg,#1a2e3d,#0d1f2d);border-radius:24px 24px 0 0;padding:24px 20px 36px;width:100%;max-height:85vh;overflow-y:auto;transform:translateY(100%);transition:transform 0.4s ease;border-top:1px solid rgba(200,169,110,0.2)}
+.modal-overlay.show .modal-sheet{transform:translateY(0)}
+.modal-handle{width:40px;height:4px;background:rgba(255,255,255,0.2);border-radius:2px;margin:0 auto 20px}
+.modal-title{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:6px}
+.modal-sub{font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:16px;line-height:1.5}
+.step-ind{display:flex;gap:8px;margin-bottom:16px;align-items:center}
+.step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.step-dot.done{background:var(--online);color:#0d1f2d}.step-dot.active{background:var(--accent);color:#0d1f2d}.step-dot.pending{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.4)}
+.step-line{flex:1;height:2px;background:rgba(255,255,255,0.1)}.step-line.done{background:var(--online)}
+.doc-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px;margin-bottom:14px}
+.doc-title{font-size:12px;font-weight:600;color:var(--accent);margin-bottom:8px}
+.doc-line{font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);line-height:1.5}
+.doc-line:last-child{border:none}
+.status-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:14px}
+.status-badge.pending{background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.3);color:var(--busy)}
+.status-badge.accepted{background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.3);color:var(--online)}
+.status-badge.forwarded{background:rgba(168,213,194,0.15);border:1px solid rgba(168,213,194,0.3);color:var(--peace)}
+.ref-tracker{background:rgba(74,222,128,0.05);border:1px solid rgba(74,222,128,0.15);border-radius:14px;padding:14px;margin-bottom:14px}
+.ref-tracker-title{font-size:11px;font-weight:600;color:var(--online);margin-bottom:10px}
+.ref-step-row{display:flex;align-items:center;gap:8px;padding:5px 0}
+.ref-step-icon{font-size:14px;width:20px;text-align:center;flex-shrink:0}
+.ref-step-text{font-size:11px;color:rgba(255,255,255,0.5)}
+.ref-step-text.done{color:var(--online)}.ref-step-text.act{color:var(--white);font-weight:600}
+.modal-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--accent),#b8924a);border:none;border-radius:14px;color:#0d1f2d;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:10px;transition:all 0.2s}
+.modal-btn.sec{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6)}
+.modal-btn:active{transform:scale(0.98)}
+.pay-modal-card{background:linear-gradient(135deg,rgba(96,165,250,0.1),rgba(96,165,250,0.04));border:1px solid rgba(96,165,250,0.25);border-radius:16px;padding:16px;margin-bottom:14px}
+.pay-modal-amount{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--white);margin-bottom:4px}
+.pay-modal-label{font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:12px}
+.pay-method-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pay-method{padding:8px 14px;border-radius:12px;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.04);cursor:pointer;transition:all 0.2s}
+.pay-method.selected{background:rgba(96,165,250,0.15);border-color:rgba(96,165,250,0.4);color:var(--blue)}
+.prof-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.prof-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:14px 10px;cursor:pointer;transition:all 0.2s;text-align:center}
+.prof-card.selected{background:rgba(200,169,110,0.12);border-color:rgba(200,169,110,0.4)}
+.prof-icon{font-size:24px;margin-bottom:6px}
+.prof-name{font-size:11px;font-weight:600}
+.prof-role{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px}
+
+/* BOTTOM NAV */
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:70px;background:rgba(10,25,35,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:space-around;padding:0 4px;z-index:100}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:8px 12px;border-radius:12px;transition:all 0.2s;flex:1}
+.nav-item.active{background:rgba(200,169,110,0.1)}
+.nav-icon{font-size:20px}
+.nav-lbl{font-size:9px;letter-spacing:0.5px;color:rgba(255,255,255,0.28);text-transform:uppercase}
+.nav-item.active .nav-lbl{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SPLASH -->
+<div class="screen active" id="splash">
+  <div class="splash-bg"></div>
+  <div class="splash-content">
+    <div class="logo-wrap">
+      <div class="logo-glow"></div>
+      <svg class="logo-svg" viewBox="0 0 100 100" fill="none">
+        <path d="M10 82 L50 18 L90 82 Z" fill="rgba(168,213,194,0.12)" stroke="rgba(168,213,194,0.35)" stroke-width="1"/>
+        <path d="M28 82 L50 44 L72 82 Z" fill="rgba(200,169,110,0.18)" stroke="rgba(200,169,110,0.45)" stroke-width="1"/>
+        <rect x="47" y="4" width="6" height="32" rx="2.5" fill="#c8a96e"/>
+        <rect x="34" y="12" width="32" height="6" rx="2.5" fill="#c8a96e"/>
+        <ellipse cx="68" cy="26" rx="9" ry="4.5" fill="rgba(255,255,255,0.75)" transform="rotate(-20 68 26)"/>
+        <path d="M58 27 Q64 20 72 25" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="app-name">CRESTTOP</div>
+    <div class="tagline">Flowing Peace</div>
+  </div>
+  <div class="splash-verse">"Peace I leave with you; my peace I give you." — John 14:27</div>
+  <div class="splash-mode-row">
+    <button class="mode-btn client" onclick="enterAsClient()">I am a Client</button>
+    <button class="mode-btn counselor" onclick="enterAsCounselor()">Counselor Login</button>
+  </div>
+</div>
+
+<!-- FEELING (Client) -->
+<div class="screen" id="feeling">
+  <div class="screen-title">How are you<br>feeling <span id="feelingSpan">today?</span></div>
+  <div class="screen-sub" id="feelingSub">Let us walk with you wherever you are.</div>
+  <div class="feeling-grid">
+    <div class="feeling-card" onclick="pick(this,'Heavy-hearted')"><div class="feeling-emoji">😔</div><div class="feeling-label" id="fl1">Heavy-hearted</div></div>
+    <div class="feeling-card" onclick="pick(this,'Anxious')"><div class="feeling-emoji">😰</div><div class="feeling-label" id="fl2">Anxious</div></div>
+    <div class="feeling-card" onclick="pick(this,'Seeking God')"><div class="feeling-emoji">🙏</div><div class="feeling-label" id="fl3">Seeking God</div></div>
+    <div class="feeling-card" onclick="pick(this,'Grateful')"><div class="feeling-emoji">😊</div><div class="feeling-label" id="fl4">Grateful</div></div>
+    <div class="feeling-card" onclick="pick(this,'Hurt')"><div class="feeling-emoji">💔</div><div class="feeling-label" id="fl5">Hurt</div></div>
+    <div class="feeling-card" onclick="pick(this,'Need Calm')"><div class="feeling-emoji">🌿</div><div class="feeling-label" id="fl6">Need Calm</div></div>
+  </div>
+  <div class="lang-label" id="langLabel">Choose language</div>
+  <div class="lang-row">
+    <span class="lang-chip active" onclick="setLang(this,'en')">English</span>
+    <span class="lang-chip" onclick="setLang(this,'yo')">Yorùbá</span>
+    <span class="lang-chip" onclick="setLang(this,'ig')">Igbo</span>
+    <span class="lang-chip" onclick="setLang(this,'ha')">Hausa</span>
+  </div>
+  <button class="cta-btn" id="continueBtn" onclick="goHome()">Talk to AI Counselor →</button>
+  <button class="cta-btn sec" id="skipBtn" onclick="go('intake')">Skip — Find a Live Counselor</button>
+</div>
+
+<!-- HOME -->
+<div class="screen" id="home">
+  <div class="home-head">
+    <div class="user-row">
+      <div>
+        <div class="user-greet" id="homeGreet">Good morning</div>
+        <div class="user-name">Festus</div>
+      </div>
+      <div class="bell">🔔</div>
+    </div>
+    <div class="verse-card">
+      <div class="verse-icon">✝️</div>
+      <div>
+        <div class="verse-text" id="verseText">"Be still, and know that I am God."</div>
+        <div class="verse-ref" id="verseRef">PSALM 46:10 · TODAY'S VERSE</div>
+      </div>
+    </div>
+  </div>
+  <div class="home-scroll">
+    <div class="sec-label" id="helpLabel">How can we help you?</div>
+    <div class="module-grid">
+      <div class="mod-card prayer" onclick="go('prayer')"><div class="mod-icon">🙏</div><div class="mod-name" id="mod1">Prayer</div><div class="mod-desc" id="mod1d">Intercession & warfare</div></div>
+      <div class="mod-card counsel" onclick="go('counsel')"><div class="mod-icon">💬</div><div class="mod-name" id="mod2">AI Counsel</div><div class="mod-desc" id="mod2d">Talk to the AI counselor</div></div>
+      <div class="mod-card teens" onclick="go('intake')"><div class="mod-icon">⚡</div><div class="mod-name" id="mod3">Teenagers</div><div class="mod-desc" id="mod3d">Faith, career & life</div></div>
+      <div class="mod-card marriage" onclick="go('intake')"><div class="mod-icon">💍</div><div class="mod-name" id="mod4">Marriage</div><div class="mod-desc" id="mod4d">Couples support</div></div>
+      <div class="mod-card live" onclick="go('intake')"><div class="mod-icon">👥</div><div class="mod-name" id="mod5">Live Counsel</div><div class="mod-desc" id="mod5d">Real counselors</div></div>
+      <div class="mod-card music" onclick="go('music')"><div class="mod-icon">🎵</div><div class="mod-name" id="mod6">Calm Music</div><div class="mod-desc" id="mod6d">Night prayer & sleep</div></div>
+    </div>
+    <div class="sec-label" id="todayLabel">Today's Journey</div>
+    <div class="mod-card" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="go('music')">
+      <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#b8924a);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📖</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600" id="devTitle">Daily Devotional</div><div style="font-size:11px;color:rgba(255,255,255,0.38);margin-top:2px" id="devSub">Day 1 of 7 · Healing & Peace</div></div>
+      <div style="color:rgba(255,255,255,0.2);font-size:20px">›</div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="navGo('home')"><div class="nav-icon">🏠</div><div class="nav-lbl" id="nav1">Home</div></div>
+    <div class="nav-item" onclick="navGo('prayer')"><div class="nav-icon">🙏</div><div class="nav-lbl">Prayer</div></div>
+    <div class="nav-item" onclick="navGo('counsel')"><div class="nav-icon">💬</div><div class="nav-lbl">Counsel</div></div>
+    <div class="nav-item" onclick="navGo('music')"><div class="nav-icon">🎵</div><div class="nav-lbl">Music</div></div>
+    <div class="nav-item" onclick="navGo('intake')"><div class="nav-icon">👥</div><div class="nav-lbl">Live</div></div>
+  </div>
+</div>
+
+<!-- AI INTAKE FORM (before showing live counselors) -->
+<div class="screen" id="intake">
+  <div class="screen-head">
+    <div class="back-btn" onclick="back()">‹</div>
+    <div><div class="head-title" id="intakeHead">Quick Check-in</div><div class="head-sub" id="intakeSub">Helps us match you to the right counselor</div></div>
+  </div>
+  <div class="intake-scroll">
+    <div class="intake-note"><strong>💡 Tip:</strong> For a deeper match, try the AI Counselor first — it learns about your situation and recommends the best counselor for you personally. This form gives you a quick match.</div>
+    <div class="intake-q">
+      <div class="intake-qlabel">1. What brings you here today?</div>
+      <div class="intake-options">
+        <div class="intake-opt" onclick="selectOpt(this,'topic','Marriage issues')">Marriage issues</div>
+        <div class="intake-opt" onclick="selectOpt(this,'topic','Anxiety / Fear')">Anxiety / Fear</div>
+        <div class="intake-opt" onclick="selectOpt(this,'topic','Grief / Loss')">Grief / Loss</div>
+        <div class="intake-opt" onclick="selectOpt(this,'topic','Teen struggles')">Teen struggles</div>
+        <div class="intake-opt" onclick="selectOpt(this,'topic','Spiritual growth')">Spiritual growth</div>
+        <div class="intake-opt" onclick="selectOpt(this,'topic','Prayer support')">Prayer support</div>
+        <div class="intake-opt" onclick="selectOpt(this,'topic','Financial stress')">Financial stress</div>
+        <div class="intake-opt" onclick="selectOpt(this,'topic','Health concerns')">Health concerns</div>
+      </div>
+    </div>
+    <div class="intake-q">
+      <div class="intake-qlabel">2. How urgently do you need support?</div>
+      <div class="intake-options">
+        <div class="intake-opt" onclick="selectOpt(this,'urgency','Right now')">Right now</div>
+        <div class="intake-opt" onclick="selectOpt(this,'urgency','Today')">Today</div>
+        <div class="intake-opt" onclick="selectOpt(this,'urgency','This week')">This week</div>
+        <div class="intake-opt" onclick="selectOpt(this,'urgency','Just browsing')">Just browsing</div>
+      </div>
+    </div>
+    <div class="intake-q">
+      <div class="intake-qlabel">3. Do you prefer a male or female counselor?</div>
+      <div class="intake-options">
+        <div class="intake-opt" onclick="selectOpt(this,'gender','No preference')">No preference</div>
+        <div class="intake-opt" onclick="selectOpt(this,'gender','Female')">Female</div>
+        <div class="intake-opt" onclick="selectOpt(this,'gender','Male')">Male</div>
+      </div>
+    </div>
+    <div class="intake-q">
+      <div class="intake-qlabel">4. Anything else you want to share? (optional)</div>
+      <textarea class="intake-textarea" id="intakeNote" placeholder="Briefly describe what you're going through..."></textarea>
+    </div>
+    <button class="cta-btn" onclick="runIntakeMatch()">Find My Counselor →</button>
+    <button class="cta-btn sec" onclick="go('counselors')">Show all counselors</button>
+  </div>
+</div>
+
+<!-- LIVE COUNSELORS -->
+<div class="screen" id="counselors">
+  <div class="screen-head">
+    <div class="back-btn" onclick="back()">‹</div>
+    <div><div class="head-title" id="liveHead">Live Counselors</div><div class="head-sub" id="liveSub">Matched for you</div></div>
+  </div>
+  <div class="filter-row">
+    <div class="f-chip active" onclick="filterC('all',this)">All</div>
+    <div class="f-chip" onclick="filterC('marriage',this)">Marriage</div>
+    <div class="f-chip" onclick="filterC('teens',this)">Teenagers</div>
+    <div class="f-chip" onclick="filterC('grief',this)">Grief</div>
+    <div class="f-chip" onclick="filterC('prayer',this)">Prayer</div>
+    <div class="f-chip" onclick="filterC('mental',this)">Mental Health</div>
+  </div>
+  <div class="c-scroll">
+    <div class="legend">
+      <div class="leg-item"><div class="leg-dot" style="background:var(--online)"></div>Available</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--busy)"></div>In Session</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--offline)"></div>Offline</div>
+    </div>
+    <div id="aiMatchBanner" style="display:none" class="intake-note" style="margin-bottom:12px"></div>
+
+    <div class="c-card ai-recommended" id="ccard0" data-tags="marriage prayer" onclick="toggleC(this,0)">
+      <div style="margin-bottom:8px"><span class="recommended-label">⭐ AI Recommended</span></div>
+      <div class="c-top">
+        <div class="av-wrap"><div class="av">👩‍💼</div><div class="s-dot on"></div></div>
+        <div class="c-info"><div class="c-name">Mrs. Adaeze Okonkwo</div><div class="c-role">Christian Marriage Counselor</div><div class="c-tags"><span class="c-tag">Marriage</span><span class="c-tag">Conflict</span><span class="c-tag">Prayer</span></div></div>
+        <div class="c-right"><div class="s-label on">● Online</div><div class="c-rating">⭐ 4.9</div><div class="c-rate">₦3,500/session</div></div>
+      </div>
+      <div class="c-details">
+        <div class="d-row"><div class="d-icon">📞</div><div><div class="d-label">WhatsApp</div><div class="d-val"><a href="tel:+2348012345678">+234 801 234 5678</a></div></div></div>
+        <div class="d-row"><div class="d-icon">🕐</div><div><div class="d-label">Hours</div><div class="d-val">Mon–Fri 9am–5pm · Sat 10am–2pm WAT</div></div></div>
+        <div class="d-row"><div class="d-icon">💬</div><div><div class="d-label">Mode</div><div class="d-val">WhatsApp · Voice · Video</div></div></div>
+        <div class="d-row"><div class="d-icon">💰</div><div><div class="d-label">Session Fee</div><div class="d-val"><span class="pay-badge">💳 ₦3,500 per session</span></div></div></div>
+        <div class="d-row"><div class="d-icon">🗣️</div><div><div class="d-label">Languages</div><div class="d-val">English · Igbo</div></div></div>
+        <div class="btn-row">
+          <button class="c-btn pri" onclick="event.stopPropagation();openPayModal('Mrs. Adaeze Okonkwo','₦3,500')">📅 Book & Pay</button>
+          <button class="c-btn sec" onclick="event.stopPropagation()">💬 Message</button>
+          <button class="c-btn ref" onclick="event.stopPropagation();openLiveReferral('Mrs. Adaeze Okonkwo')">🔗 Refer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-card" id="ccard1" data-tags="teens mental" onclick="toggleC(this,1)">
+      <div class="c-top">
+        <div class="av-wrap"><div class="av">👨‍🏫</div><div class="s-dot on"></div></div>
+        <div class="c-info"><div class="c-name">Pastor Emeka Nwachukwu</div><div class="c-role">Youth & Teen Counselor</div><div class="c-tags"><span class="c-tag">Teenagers</span><span class="c-tag">Career</span><span class="c-tag">Identity</span></div></div>
+        <div class="c-right"><div class="s-label on">● Online</div><div class="c-rating">⭐ 4.8</div><div class="c-rate">₦2,500/session</div></div>
+      </div>
+      <div class="c-details">
+        <div class="d-row"><div class="d-icon">📞</div><div><div class="d-label">WhatsApp</div><div class="d-val"><a href="tel:+2348023456789">+234 802 345 6789</a></div></div></div>
+        <div class="d-row"><div class="d-icon">🕐</div><div><div class="d-label">Hours</div><div class="d-val">Tue, Thu, Sat 4pm–8pm · Sun 2pm–6pm WAT</div></div></div>
+        <div class="d-row"><div class="d-icon">💬</div><div><div class="d-label">Mode</div><div class="d-val">WhatsApp · Voice · In-Person Lagos</div></div></div>
+        <div class="d-row"><div class="d-icon">💰</div><div><div class="d-label">Session Fee</div><div class="d-val"><span class="pay-badge">💳 ₦2,500 per session</span></div></div></div>
+        <div class="d-row"><div class="d-icon">🗣️</div><div><div class="d-label">Languages</div><div class="d-val">English · Yoruba · Igbo</div></div></div>
+        <div class="btn-row">
+          <button class="c-btn pri" onclick="event.stopPropagation();openPayModal('Pastor Emeka Nwachukwu','₦2,500')">📅 Book & Pay</button>
+          <button class="c-btn sec" onclick="event.stopPropagation()">💬 Message</button>
+          <button class="c-btn ref" onclick="event.stopPropagation();openLiveReferral('Pastor Emeka Nwachukwu')">🔗 Refer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-card" id="ccard2" data-tags="grief mental prayer" onclick="toggleC(this,2)">
+      <div class="c-top">
+        <div class="av-wrap"><div class="av">👩‍⚕️</div><div class="s-dot busy"></div></div>
+        <div class="c-info"><div class="c-name">Dr. Funke Adeleke</div><div class="c-role">Christian Psychologist</div><div class="c-tags"><span class="c-tag">Grief</span><span class="c-tag">Anxiety</span><span class="c-tag">Mental Health</span></div></div>
+        <div class="c-right"><div class="s-label busy">● In Session</div><div class="c-rating">⭐ 5.0</div><div class="c-rate">₦5,000/session</div></div>
+      </div>
+      <div class="c-details">
+        <div class="d-row"><div class="d-icon">📞</div><div><div class="d-label">WhatsApp</div><div class="d-val"><a href="tel:+2348034567890">+234 803 456 7890</a></div></div></div>
+        <div class="d-row"><div class="d-icon">🕐</div><div><div class="d-label">Hours</div><div class="d-val">Mon, Wed, Fri 8am–4pm · Back ~30 mins</div></div></div>
+        <div class="d-row"><div class="d-icon">💰</div><div><div class="d-label">Session Fee</div><div class="d-val"><span class="pay-badge">💳 ₦5,000 per session</span></div></div></div>
+        <div class="d-row"><div class="d-icon">🗣️</div><div><div class="d-label">Languages</div><div class="d-val">English · Yoruba</div></div></div>
+        <div class="btn-row">
+          <button class="c-btn pri" onclick="event.stopPropagation();openPayModal('Dr. Funke Adeleke','₦5,000')">📅 Book & Pay</button>
+          <button class="c-btn sec" onclick="event.stopPropagation()">💬 Message</button>
+          <button class="c-btn ref" onclick="event.stopPropagation();openLiveReferral('Dr. Funke Adeleke')">🔗 Refer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-card" id="ccard3" data-tags="prayer marriage" onclick="toggleC(this,3)">
+      <div class="c-top">
+        <div class="av-wrap"><div class="av">👨‍💼</div><div class="s-dot off"></div></div>
+        <div class="c-info"><div class="c-name">Bro. Yakubu Musa</div><div class="c-role">Prayer & Deliverance Minister</div><div class="c-tags"><span class="c-tag">Prayer</span><span class="c-tag">Deliverance</span><span class="c-tag">Hausa</span></div></div>
+        <div class="c-right"><div class="s-label off">● Offline</div><div class="c-rating">⭐ 4.7</div><div class="c-rate">₦2,000/session</div></div>
+      </div>
+      <div class="c-details">
+        <div class="d-row"><div class="d-icon">📞</div><div><div class="d-label">WhatsApp</div><div class="d-val"><a href="tel:+2348045678901">+234 804 567 8901</a></div></div></div>
+        <div class="d-row"><div class="d-icon">🕐</div><div><div class="d-label">Hours</div><div class="d-val">Daily 6pm–10pm WAT</div></div></div>
+        <div class="d-row"><div class="d-icon">💰</div><div><div class="d-label">Session Fee</div><div class="d-val"><span class="pay-badge">💳 ₦2,000 per session</span></div></div></div>
+        <div class="d-row"><div class="d-icon">🗣️</div><div><div class="d-label">Languages</div><div class="d-val">English · Hausa</div></div></div>
+        <div class="btn-row">
+          <button class="c-btn pri" onclick="event.stopPropagation();openPayModal('Bro. Yakubu Musa','₦2,000')">📅 Book & Pay</button>
+          <button class="c-btn sec" onclick="event.stopPropagation()">💬 Message</button>
+          <button class="c-btn ref" onclick="event.stopPropagation();openLiveReferral('Bro. Yakubu Musa')">🔗 Refer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal-overlay" id="payModal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Book a Session</div>
+      <div class="modal-sub">You are booking with <strong id="payModalName"></strong></div>
+      <div class="pay-modal-card">
+        <div class="pay-modal-amount" id="payModalAmount"></div>
+        <div class="pay-modal-label">Per counseling session (50–60 minutes)</div>
+        <div class="pay-method-row">
+          <div class="pay-method selected" onclick="selectPayMethod(this)">💳 Card</div>
+          <div class="pay-method" onclick="selectPayMethod(this)">📱 Transfer</div>
+          <div class="pay-method" onclick="selectPayMethod(this)">🏦 Paystack</div>
+          <div class="pay-method" onclick="selectPayMethod(this)">💵 Flutterwave</div>
+        </div>
+      </div>
+      <div class="doc-box">
+        <div class="doc-title">📋 What happens next</div>
+        <div class="doc-line">1. Payment is held securely by CrestTop</div>
+        <div class="doc-line">2. Counselor confirms your appointment</div>
+        <div class="doc-line">3. Session takes place via your chosen mode</div>
+        <div class="doc-line">4. Payment released to counselor after session</div>
+        <div class="doc-line">5. You rate the session (helps counselor earn more)</div>
+      </div>
+      <button class="modal-btn" onclick="closeModal('payModal');showPaySuccess()">Proceed to Payment →</button>
+      <button class="modal-btn sec" onclick="closeModal('payModal')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Live Referral Modal -->
+  <div class="modal-overlay" id="liveReferralModal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Refer Client to Specialist</div>
+      <div class="modal-sub">From: <strong id="referringCounselorName"></strong> — Select specialist:</div>
+      <div class="step-ind">
+        <div class="step-dot active" id="ls1">1</div><div class="step-line" id="lsl1"></div>
+        <div class="step-dot pending" id="ls2">2</div><div class="step-line" id="lsl2"></div>
+        <div class="step-dot pending" id="ls3">3</div><div class="step-line" id="lsl3"></div>
+        <div class="step-dot pending" id="ls4">4</div>
+      </div>
+      <div id="liveStep1">
+        <div class="prof-grid">
+          <div class="prof-card" onclick="selectProf(this,'Medical Doctor','🏥')"><div class="prof-icon">🏥</div><div class="prof-name">Medical Doctor</div><div class="prof-role">Physical health</div></div>
+          <div class="prof-card" onclick="selectProf(this,'Therapist','🧠')"><div class="prof-icon">🧠</div><div class="prof-name">Therapist</div><div class="prof-role">Psychologist</div></div>
+          <div class="prof-card" onclick="selectProf(this,'Pastor','⛪')"><div class="prof-icon">⛪</div><div class="prof-name">Pastor</div><div class="prof-role">Spiritual Director</div></div>
+          <div class="prof-card" onclick="selectProf(this,'Legal Advisor','⚖️')"><div class="prof-icon">⚖️</div><div class="prof-name">Legal Advisor</div><div class="prof-role">Legal support</div></div>
+          <div class="prof-card" onclick="selectProf(this,'Financial Counselor','💰')"><div class="prof-icon">💰</div><div class="prof-name">Financial</div><div class="prof-role">Money & debt</div></div>
+          <div class="prof-card" onclick="selectProf(this,'Nutritionist','🥗')"><div class="prof-icon">🥗</div><div class="prof-name">Nutritionist</div><div class="prof-role">Health & diet</div></div>
+        </div>
+        <button class="modal-btn" id="liveRefNextBtn" onclick="liveRefStep(2)" style="opacity:0.4;pointer-events:none">Select a Specialist to Continue</button>
+        <button class="modal-btn sec" onclick="closeModal('liveReferralModal')">Cancel</button>
+      </div>
+      <div id="liveStep2" style="display:none">
+        <div class="doc-box"><div class="doc-title">📋 Client Summary to Forward</div><div class="doc-line">Referring: <span id="liveRefCounselorName2"></span></div><div class="doc-line">Referral type: <span id="liveRefProfName"></span></div><div class="doc-line">Session notes included: Yes</div></div>
+        <button class="modal-btn" onclick="liveRefStep(3)">🔔 Notify Specialist</button>
+        <button class="modal-btn sec" onclick="liveRefStep(1)">← Back</button>
+      </div>
+      <div id="liveStep3" style="display:none">
+        <div class="status-badge pending">⏳ Notifying <span id="liveNotifProf"></span>...</div>
+        <div class="ref-tracker"><div class="ref-tracker-title">🔄 In Progress</div>
+          <div class="ref-step-row"><div class="ref-step-icon">✅</div><div class="ref-step-text done">Client summary prepared</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">🔔</div><div class="ref-step-text act">Specialist being notified...</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">⏳</div><div class="ref-step-text">Awaiting acceptance</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">📤</div><div class="ref-step-text">Documents to forward</div></div>
+        </div>
+        <button class="modal-btn" onclick="liveRefStep(4)">Simulate: Specialist Accepts ✓</button>
+      </div>
+      <div id="liveStep4" style="display:none">
+        <div class="status-badge accepted">🎉 Referral Complete!</div>
+        <div class="ref-tracker"><div class="ref-tracker-title">✅ All Steps Done</div>
+          <div class="ref-step-row"><div class="ref-step-icon">✅</div><div class="ref-step-text done">Client summary prepared</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">✅</div><div class="ref-step-text done">Specialist notified</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">✅</div><div class="ref-step-text done">Referral accepted</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">✅</div><div class="ref-step-text done">Documents forwarded securely</div></div>
+        </div>
+        <button class="modal-btn" onclick="closeModal('liveReferralModal')">Done ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="navGo('home')"><div class="nav-icon">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-item" onclick="navGo('prayer')"><div class="nav-icon">🙏</div><div class="nav-lbl">Prayer</div></div>
+    <div class="nav-item" onclick="navGo('counsel')"><div class="nav-icon">💬</div><div class="nav-lbl">Counsel</div></div>
+    <div class="nav-item" onclick="navGo('music')"><div class="nav-icon">🎵</div><div class="nav-lbl">Music</div></div>
+    <div class="nav-item active" onclick="navGo('counselors')"><div class="nav-icon">👥</div><div class="nav-lbl">Live</div></div>
+  </div>
+</div>
+
+<!-- AI COUNSEL -->
+<div class="screen" id="counsel">
+  <div class="screen-head">
+    <div class="back-btn" onclick="back()">‹</div>
+    <div><div class="head-title" id="counselHead">AI Counselor</div><div class="head-sub" id="counselSub">CrestTop · Flowing Peace</div></div>
+  </div>
+  <div class="chat-area" id="chatArea">
+    <div class="msg ai" id="welcomeMsg">Peace be with you. I'm your CrestTop counselor — a safe space for your heart and spirit. I'm here to listen, support and walk with you. How are you feeling right now?</div>
+  </div>
+  <!-- AI Referral Modal -->
+  <div class="modal-overlay" id="aiReferralModal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Referral to Live Counselor</div>
+      <div class="modal-sub">Based on our conversation, I believe you would benefit from a live counselor. Please review before proceeding.</div>
+      <div class="step-ind">
+        <div class="step-dot active" id="step1">1</div><div class="step-line" id="stepLine1"></div>
+        <div class="step-dot pending" id="step2">2</div><div class="step-line" id="stepLine2"></div>
+        <div class="step-dot pending" id="step3">3</div><div class="step-line" id="stepLine3"></div>
+        <div class="step-dot pending" id="step4">4</div>
+      </div>
+      <div id="refStep1Content">
+        <div class="doc-box">
+          <div class="doc-title">📋 Session Summary (shared with counselor)</div>
+          <div class="doc-line">Feeling: <span id="docFeeling">Heavy-hearted</span></div>
+          <div class="doc-line">Session duration: <span id="docDuration">12 mins</span></div>
+          <div class="doc-line">Key concern: Emotional distress, needs human support</div>
+          <div class="doc-line">Language: <span id="docLang">English</span></div>
+          <div class="doc-line">Recommended: Mrs. Adaeze Okonkwo — Marriage Counselor</div>
+        </div>
+        <button class="modal-btn" onclick="refStep(2)">✅ I agree to be referred</button>
+        <button class="modal-btn sec" onclick="closeModal('aiReferralModal')">Not now</button>
+      </div>
+      <div id="refStep2Content" style="display:none">
+        <div class="status-badge pending">⏳ Notifying Mrs. Adaeze Okonkwo...</div>
+        <div class="ref-tracker"><div class="ref-tracker-title">🔄 Referral in Progress</div>
+          <div class="ref-step-row"><div class="ref-step-icon">✅</div><div class="ref-step-text done">Session summary prepared</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">🔔</div><div class="ref-step-text act">Notifying Mrs. Adaeze Okonkwo...</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">⏳</div><div class="ref-step-text">Awaiting acceptance</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">📤</div><div class="ref-step-text">Documents to forward</div></div>
+        </div>
+        <button class="modal-btn" onclick="refStep(3)">Simulate: Counselor Accepts ✓</button>
+      </div>
+      <div id="refStep3Content" style="display:none">
+        <div class="status-badge accepted">✅ Counselor Accepted!</div>
+        <div class="ref-tracker"><div class="ref-tracker-title">✅ Accepted</div>
+          <div class="ref-step-row"><div class="ref-step-icon">✅</div><div class="ref-step-text done">Summary prepared</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">✅</div><div class="ref-step-text done">Mrs. Adaeze notified</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">✅</div><div class="ref-step-text done">Appointment accepted</div></div>
+          <div class="ref-step-row"><div class="ref-step-icon">📤</div><div class="ref-step-text act">Forwarding documents...</div></div>
+        </div>
+        <button class="modal-btn" onclick="refStep(4)">Forward My Documents 📤</button>
+      </div>
+      <div id="refStep4Content" style="display:none">
+        <div class="status-badge forwarded">📤 Documents Forwarded!</div>
+        <div class="doc-box"><div class="doc-title">📞 Your Counselor</div><div class="doc-line">Mrs. Adaeze Okonkwo</div><div class="doc-line">WhatsApp: +234 801 234 5678</div><div class="doc-line">She will contact you within 24hrs</div></div>
+        <button class="modal-btn" onclick="closeModal('aiReferralModal');go('counselors')">View Counselors →</button>
+        <button class="modal-btn sec" onclick="closeModal('aiReferralModal')">Back to Chat</button>
+      </div>
+    </div>
+  </div>
+  <div class="chat-input-wrap">
+    <textarea class="chat-input" id="chatInput" placeholder="Share what is on your heart..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+    <button class="send-btn" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<!-- COUNSELOR DASHBOARD -->
+<div class="screen" id="dashboard">
+  <div class="screen-head">
+    <div class="back-btn" onclick="back()">‹</div>
+    <div><div class="head-title">My Dashboard</div><div class="head-sub" id="dashCounselorName">Mrs. Adaeze Okonkwo</div></div>
+  </div>
+  <div class="dash-scroll">
+    <!-- Earnings Card -->
+    <div class="earnings-card">
+      <div class="earnings-top">
+        <div class="earnings-title">💰 Earnings</div>
+        <div class="earnings-badge">This Month</div>
+      </div>
+      <div class="earnings-amount">₦47,500</div>
+      <div class="earnings-sub">19 sessions completed · Avg ₦2,500/session</div>
+      <div class="earnings-note">⏳ Payment processing is coming soon. CrestTop will pay counselors weekly via bank transfer. Your earnings are being tracked now so payouts begin as soon as the payment system launches.</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="dash-stat-row">
+      <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Active Referrals</div></div>
+      <div class="stat-box"><div class="stat-num">19</div><div class="stat-label">Sessions Done</div></div>
+      <div class="stat-box"><div class="stat-num">4.9</div><div class="stat-label">Rating</div></div>
+    </div>
+
+    <div class="sec-label">Incoming Referrals</div>
+
+    <!-- Pending Referral -->
+    <div class="ref-item pending">
+      <div class="ref-top">
+        <div>
+          <div class="ref-client">Client: Amara O.</div>
+          <div class="ref-time">Referred by AI Counselor · 10 mins ago</div>
+        </div>
+        <div class="ref-status pending">Pending</div>
+      </div>
+      <div class="ref-notes">"Feeling heavy-hearted and anxious about marriage situation. Has been counseled by AI for 15 minutes. Recommended specialist: marriage counselor. Language: English."</div>
+      <div class="ref-actions">
+        <button class="ref-action-btn accept" onclick="acceptReferral(this)">✅ Accept</button>
+        <button class="ref-action-btn decline" onclick="declineReferral(this)">✗ Decline</button>
+        <button class="ref-action-btn notes" onclick="openSessionNotes('Amara O.','Feeling heavy-hearted and anxious about marriage situation. Has been counseled by AI for 15 minutes. Key themes: communication breakdown, financial stress, spiritual disconnect.')">📋 View Notes</button>
+      </div>
+    </div>
+
+    <div class="sec-label">Active Sessions</div>
+
+    <!-- Active Referral -->
+    <div class="ref-item active-session">
+      <div class="ref-top">
+        <div>
+          <div class="ref-client">Client: Chisom B.</div>
+          <div class="ref-time">Session started 2hrs ago · Marriage counseling</div>
+        </div>
+        <div class="ref-status active">Active</div>
+      </div>
+      <div class="ref-notes">"Grief after loss of spouse. Previously counseled by AI for 25 minutes. Key themes: loneliness, fear of future, need for prayer support."</div>
+      <div class="ref-actions">
+        <button class="ref-action-btn chat" onclick="openDashChat('Chisom B.')">💬 Continue Chat</button>
+        <button class="ref-action-btn notes" onclick="openSessionNotes('Chisom B.','Grief after loss of spouse. Previously counseled by AI for 25 minutes. Key themes: loneliness, fear of future, financial worry, spiritual questioning. Responds well to scripture-based encouragement.')">📋 Session Notes</button>
+        <button class="ref-action-btn" style="background:rgba(168,213,194,0.12);border:1px solid rgba(168,213,194,0.3);color:var(--peace)" onclick="openLiveReferral('Mrs. Adaeze Okonkwo')">🔗 Refer On</button>
+      </div>
+    </div>
+
+    <div class="sec-label">Completed</div>
+
+    <div class="ref-item completed">
+      <div class="ref-top">
+        <div>
+          <div class="ref-client">Client: Tunde A.</div>
+          <div class="ref-time">Completed · Yesterday · 3 sessions</div>
+        </div>
+        <div class="ref-status completed">Completed</div>
+      </div>
+      <div class="ref-notes">"Teen anxiety and career confusion. Successfully resolved. Client rated session 5 stars."</div>
+      <div class="ref-actions">
+        <button class="ref-action-btn notes" onclick="openSessionNotes('Tunde A.','Teen client aged 17. Anxiety about university choices and family pressure. 3 sessions over 2 weeks. Outcome: client reported significant relief and clarity. Recommended ongoing devotional practice.')">📋 View Notes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Notes Modal -->
+  <div class="session-notes-modal" id="sessionNotesModal">
+    <div class="notes-sheet">
+      <div class="notes-handle"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;margin-bottom:6px">Session Notes</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:16px">Client: <span id="notesClientName"></span></div>
+      <div class="doc-box" style="margin-bottom:16px">
+        <div class="doc-title">📋 AI-Forwarded Notes</div>
+        <div class="doc-line" id="notesContent" style="white-space:pre-wrap;line-height:1.7"></div>
+      </div>
+      <button class="modal-btn sec" onclick="closeSessionNotes()">Close</button>
+    </div>
+  </div>
+
+  <!-- Dashboard Chat Modal -->
+  <div class="session-notes-modal" id="dashChatModal">
+    <div class="notes-sheet">
+      <div class="notes-handle"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;margin-bottom:4px">Continue Session</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:16px">Chatting with: <span id="dashChatClient"></span></div>
+      <div id="dashChatArea" style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;padding:4px">
+        <div class="msg ai" style="max-width:90%">This is the continued session thread. Previous notes have been loaded. You can continue counseling <span id="dashChatClientName2"></span> here.</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-end">
+        <textarea id="dashChatInput" class="chat-input" placeholder="Type your message..." rows="1" style="flex:1"></textarea>
+        <button class="send-btn" onclick="sendDashMsg()">➤</button>
+      </div>
+      <button class="modal-btn sec" style="margin-top:10px" onclick="closeSessionNotes2()">Close Session</button>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="navGo('dashboard')"><div class="nav-icon">📊</div><div class="nav-lbl">Dashboard</div></div>
+    <div class="nav-item" onclick="go('counselors')"><div class="nav-icon">👥</div><div class="nav-lbl">Counselors</div></div>
+    <div class="nav-item" onclick="go('counsel')"><div class="nav-icon">💬</div><div class="nav-lbl">AI Chat</div></div>
+    <div class="nav-item" onclick="go('music')"><div class="nav-icon">🎵</div><div class="nav-lbl">Music</div></div>
+    <div class="nav-item" onclick="go('splash')"><div class="nav-icon">🚪</div><div class="nav-lbl">Switch</div></div>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<div class="screen" id="music">
+  <div class="screen-head">
+    <div class="back-btn" onclick="back()">‹</div>
+    <div><div class="head-title" id="musicHead">Calm Music</div><div class="head-sub" id="musicSub">Worship · Prayer · Peace</div></div>
+  </div>
+  <div class="music-scroll">
+    <div class="now-playing">
+      <div class="disc-wrap"><div class="disc" id="disc"><div class="disc-center">🎵</div></div></div>
+      <div class="track-title" id="nowTrackTitle">Abide With Me</div>
+      <div class="track-sub" id="nowTrackSub">Ambient Worship · English</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="time-row"><span id="curTime">0:00</span><span id="totalTime">4:32</span></div>
+      <div class="player-controls">
+        <div class="ctrl-btn" onclick="prevTrack()">⏮</div>
+        <div class="ctrl-btn play-pause" id="playPauseBtn" onclick="togglePlay()">▶</div>
+        <div class="ctrl-btn" onclick="nextTrack()">⏭</div>
+      </div>
+    </div>
+    <div class="sec-label" id="playlistLabel">Playlist</div>
+    <div class="track-item active" onclick="playTrack(0,this)"><div class="track-num">1</div><div class="track-info"><div class="track-name">Abide With Me</div><div class="track-lang">Ambient Worship · English</div></div><div class="track-dur">4:32</div></div>
+    <div class="track-item" onclick="playTrack(1,this)"><div class="track-num">2</div><div class="track-info"><div class="track-name">Ẹ jẹ ká gbàdúrà (Let Us Pray)</div><div class="track-lang">Night Prayer · Yoruba</div></div><div class="track-dur">6:14</div></div>
+    <div class="track-item" onclick="playTrack(2,this)"><div class="track-num">3</div><div class="track-info"><div class="track-name">Be Still My Soul</div><div class="track-lang">Bible Verse Narration · English</div></div><div class="track-dur">5:08</div></div>
+    <div class="track-item" onclick="playTrack(3,this)"><div class="track-num">4</div><div class="track-info"><div class="track-name">Nna anyị nọ n'igwe (Our Father)</div><div class="track-lang">Night Prayer · Igbo</div></div><div class="track-dur">7:20</div></div>
+    <div class="track-item" onclick="playTrack(4,this)"><div class="track-num">5</div><div class="track-info"><div class="track-name">River of Peace</div><div class="track-lang">Ambient Instrumental · English</div></div><div class="track-dur">8:45</div></div>
+    <div class="track-item" onclick="playTrack(5,this)"><div class="track-num">6</div><div class="track-info"><div class="track-name">Allahu ya kare mu (God Protect Us)</div><div class="track-lang">Night Prayer · Hausa</div></div><div class="track-dur">5:55</div></div>
+    <div class="track-item" onclick="playTrack(6,this)"><div class="track-num">7</div><div class="track-info"><div class="track-name">Psalm 23 Narration</div><div class="track-lang">Bible Verse · English & Yoruba</div></div><div class="track-dur">3:40</div></div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="navGo('home')"><div class="nav-icon">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-item" onclick="navGo('prayer')"><div class="nav-icon">🙏</div><div class="nav-lbl">Prayer</div></div>
+    <div class="nav-item" onclick="navGo('counsel')"><div class="nav-icon">💬</div><div class="nav-lbl">Counsel</div></div>
+    <div class="nav-item active" onclick="navGo('music')"><div class="nav-icon">🎵</div><div class="nav-lbl">Music</div></div>
+    <div class="nav-item" onclick="navGo('counselors')"><div class="nav-icon">👥</div><div class="nav-lbl">Live</div></div>
+  </div>
+</div>
+
+<!-- PRAYER -->
+<div class="screen" id="prayer">
+  <div class="screen-head">
+    <div class="back-btn" onclick="back()">&#8249;</div>
+    <div><div class="head-title" id="prayerHead">Prayer Centre</div><div class="head-sub">Intercession &middot; Warfare &middot; Praise</div></div>
+  </div>
+  <div class="p-scroll">
+    <div class="p-card gold" onclick="openPrayerModal('warfare')">
+      <div class="p-icon">&#9876;&#65039;</div><div class="p-title">Spiritual Warfare</div>
+      <div class="p-desc">Prayers against darkness, oppression and spiritual attacks</div>
+      <div class="p-count">50 prayer points &rarr; tap to open</div>
+    </div>
+    <div class="p-card teal" onclick="openPrayerModal('healing')">
+      <div class="p-icon">&#127807;</div><div class="p-title">Healing &amp; Restoration</div>
+      <div class="p-desc">Prayers for physical, emotional and spiritual healing</div>
+      <div class="p-count">30 prayer points &rarr; tap to open</div>
+    </div>
+    <div class="p-card purple" onclick="openPrayerModal('national')">
+      <div class="p-icon">&#127757;</div><div class="p-title">National Intercession</div>
+      <div class="p-desc">Prayers for Nigeria and African nations</div>
+      <div class="p-count">100 prayer points &rarr; tap to open</div>
+    </div>
+    <div class="p-card gold" onclick="openPrayerModal('marriage')">
+      <div class="p-icon">&#128141;</div><div class="p-title">Marriage &amp; Family</div>
+      <div class="p-desc">Prayers for your spouse, children and home</div>
+      <div class="p-count">40 prayer points &rarr; tap to open</div>
+    </div>
+    <div class="p-card teal" onclick="openPrayerModal('praise')">
+      <div class="p-icon">&#128588;</div><div class="p-title">Gratitude &amp; Praise</div>
+      <div class="p-desc">Thanksgiving and worship declarations</div>
+      <div class="p-count">20 declarations &rarr; tap to open</div>
+    </div>
+    <div class="p-card purple" onclick="openPrayerModal('night')">
+      <div class="p-icon">&#127769;</div><div class="p-title">Night Prayers</div>
+      <div class="p-desc">Yoruba &amp; English bedtime prayers for rest and peace</div>
+      <div class="p-count">Bilingual &rarr; tap to open</div>
+    </div>
+  </div>
+
+  <!-- Prayer Modal -->
+  <div class="modal-overlay" id="prayerModal">
+    <div class="modal-sheet" style="max-height:92vh">
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="prayerModalTitle">Prayer Points</div>
+      <div class="modal-sub" id="prayerModalSub">Pray these points aloud with faith</div>
+
+      <!-- Tabs -->
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        <div class="f-chip active" onclick="switchPrayerTab('list',this)" id="tabList">&#128221; Prayer Points</div>
+        <div class="f-chip" onclick="switchPrayerTab('single',this)" id="tabSingle">&#128591; Pray Together</div>
+        <div class="f-chip" onclick="switchPrayerTab('ai',this)" id="tabAI">&#10024; AI Prayer</div>
+      </div>
+
+      <!-- Tab: Full List -->
+      <div id="prayerTabList" style="max-height:55vh;overflow-y:auto;scrollbar-width:none">
+        <div id="prayerPointsList"></div>
+      </div>
+
+      <!-- Tab: Single Prayer -->
+      <div id="prayerTabSingle" style="display:none">
+        <div class="doc-box" style="margin-bottom:14px">
+          <div class="doc-title">&#128591; Prayer of the Day</div>
+          <div id="singlePrayerText" style="font-size:13px;color:rgba(255,255,255,0.8);line-height:1.8;font-style:italic"></div>
+        </div>
+        <button class="modal-btn" onclick="nextSinglePrayer()">Next Prayer &#8594;</button>
+      </div>
+
+      <!-- Tab: AI Generated Prayer -->
+      <div id="prayerTabAI" style="display:none">
+        <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:12px">Tell the AI what you need prayer for and it will write a personalised prayer for you.</div>
+        <textarea id="aiPrayerInput" class="intake-textarea" placeholder="e.g. I need prayer for my marriage, my health, my finances..." style="height:70px;margin-bottom:10px"></textarea>
+        <button class="modal-btn" onclick="generateAIPrayer()" id="genPrayerBtn">&#10024; Generate My Prayer</button>
+        <div id="aiPrayerResult" style="display:none">
+          <div class="doc-box" style="margin-top:12px">
+            <div class="doc-title">&#128591; Your Personalised Prayer</div>
+            <div id="aiPrayerText" style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.9;font-style:italic"></div>
+          </div>
+          <button class="modal-btn sec" style="margin-top:10px" onclick="generateAIPrayer()">Generate Another</button>
+        </div>
+      </div>
+
+      <button class="modal-btn sec" style="margin-top:12px" onclick="closeModal('prayerModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="navGo('home')"><div class="nav-icon">&#127968;</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-item active" onclick="navGo('prayer')"><div class="nav-icon">&#128591;</div><div class="nav-lbl">Prayer</div></div>
+    <div class="nav-item" onclick="navGo('counsel')"><div class="nav-icon">&#128172;</div><div class="nav-lbl">Counsel</div></div>
+    <div class="nav-item" onclick="navGo('music')"><div class="nav-icon">&#127925;</div><div class="nav-lbl">Music</div></div>
+    <div class="nav-item" onclick="navGo('counselors')"><div class="nav-icon">&#128101;</div><div class="nav-lbl">Live</div></div>
+  </div>
+</div>
+
+<!-- PROFESSIONALS -->
+<div class="screen" id="professionals">
+  <div class="screen-head">
+    <div class="back-btn" onclick="back()">&#8249;</div>
+    <div><div class="head-title">Professional Help</div><div class="head-sub">Specialists connected through CrestTop</div></div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:16px 18px 80px;scrollbar-width:none">
+    <div class="intake-note" style="margin-bottom:16px">
+      <strong style="color:var(--peace)">How it works:</strong> Our live counselors can refer you to these professionals when your situation requires specialist support. You can also book directly.
+    </div>
+
+    <!-- Medical Doctor -->
+    <div class="c-card" onclick="toggleC(this,10)" data-tags="medical">
+      <div class="c-top">
+        <div class="av-wrap"><div class="av">&#127973;</div><div class="s-dot on"></div></div>
+        <div class="c-info"><div class="c-name">Dr. Samuel Adeyemi</div><div class="c-role">General Practitioner &amp; Christian Medical Doctor</div><div class="c-tags"><span class="c-tag">Physical Health</span><span class="c-tag">Mental Health</span><span class="c-tag">Wellness</span></div></div>
+        <div class="c-right"><div class="s-label on">&#9679; Available</div><div class="c-rate">&#8358;5,000/consult</div></div>
+      </div>
+      <div class="c-details">
+        <div class="d-row"><div class="d-icon">&#128222;</div><div><div class="d-label">WhatsApp</div><div class="d-val"><a href="tel:+2348056789012">+234 805 678 9012</a></div></div></div>
+        <div class="d-row"><div class="d-icon">&#128336;</div><div><div class="d-label">Hours</div><div class="d-val">Mon&ndash;Fri 8am&ndash;5pm WAT</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128172;</div><div><div class="d-label">Mode</div><div class="d-val">Video Consultation &middot; WhatsApp</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128176;</div><div><div class="d-label">Fee</div><div class="d-val"><span class="pay-badge">&#x20A6; &#8358;5,000 per consultation</span></div></div></div>
+        <div class="btn-row">
+          <button class="c-btn pri" onclick="event.stopPropagation();openPayModal('Dr. Samuel Adeyemi','&#8358;5,000')">&#128197; Book &amp; Pay</button>
+          <button class="c-btn sec" onclick="event.stopPropagation()">&#128172; Message</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Therapist -->
+    <div class="c-card" onclick="toggleC(this,11)" data-tags="therapy">
+      <div class="c-top">
+        <div class="av-wrap"><div class="av">&#129504;</div><div class="s-dot on"></div></div>
+        <div class="c-info"><div class="c-name">Mrs. Joy Okafor</div><div class="c-role">Licensed Therapist &amp; Psychologist</div><div class="c-tags"><span class="c-tag">Trauma</span><span class="c-tag">Depression</span><span class="c-tag">CBT</span></div></div>
+        <div class="c-right"><div class="s-label on">&#9679; Available</div><div class="c-rate">&#8358;8,000/session</div></div>
+      </div>
+      <div class="c-details">
+        <div class="d-row"><div class="d-icon">&#128222;</div><div><div class="d-label">WhatsApp</div><div class="d-val"><a href="tel:+2348067890123">+234 806 789 0123</a></div></div></div>
+        <div class="d-row"><div class="d-icon">&#128336;</div><div><div class="d-label">Hours</div><div class="d-val">Mon, Wed, Fri 9am&ndash;6pm WAT</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128172;</div><div><div class="d-label">Mode</div><div class="d-val">Video &middot; Voice &middot; In-Person (Abuja)</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128176;</div><div><div class="d-label">Fee</div><div class="d-val"><span class="pay-badge">&#x20A6; &#8358;8,000 per session</span></div></div></div>
+        <div class="btn-row">
+          <button class="c-btn pri" onclick="event.stopPropagation();openPayModal('Mrs. Joy Okafor','&#8358;8,000')">&#128197; Book &amp; Pay</button>
+          <button class="c-btn sec" onclick="event.stopPropagation()">&#128172; Message</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal Advisor -->
+    <div class="c-card" onclick="toggleC(this,12)" data-tags="legal">
+      <div class="c-top">
+        <div class="av-wrap"><div class="av">&#9878;&#65039;</div><div class="s-dot busy"></div></div>
+        <div class="c-info"><div class="c-name">Barrister Chukwuemeka Eze</div><div class="c-role">Christian Legal Advisor &amp; Family Lawyer</div><div class="c-tags"><span class="c-tag">Family Law</span><span class="c-tag">Divorce</span><span class="c-tag">Estate</span></div></div>
+        <div class="c-right"><div class="s-label busy">&#9679; In Session</div><div class="c-rate">&#8358;10,000/consult</div></div>
+      </div>
+      <div class="c-details">
+        <div class="d-row"><div class="d-icon">&#128222;</div><div><div class="d-label">WhatsApp</div><div class="d-val"><a href="tel:+2348078901234">+234 807 890 1234</a></div></div></div>
+        <div class="d-row"><div class="d-icon">&#128336;</div><div><div class="d-label">Hours</div><div class="d-val">Tue&ndash;Sat 10am&ndash;4pm WAT</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128172;</div><div><div class="d-label">Mode</div><div class="d-val">Video &middot; Voice &middot; In-Person (Lagos)</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128176;</div><div><div class="d-label">Fee</div><div class="d-val"><span class="pay-badge">&#x20A6; &#8358;10,000 per consultation</span></div></div></div>
+        <div class="btn-row">
+          <button class="c-btn pri" onclick="event.stopPropagation();openPayModal('Barrister Chukwuemeka Eze','&#8358;10,000')">&#128197; Book Next Slot</button>
+          <button class="c-btn sec" onclick="event.stopPropagation()">&#9993;&#65039; Message</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Financial Counselor -->
+    <div class="c-card" onclick="toggleC(this,13)" data-tags="financial">
+      <div class="c-top">
+        <div class="av-wrap"><div class="av">&#128200;</div><div class="s-dot on"></div></div>
+        <div class="c-info"><div class="c-name">Mr. Tunde Fashola</div><div class="c-role">Christian Financial Counselor &amp; Planner</div><div class="c-tags"><span class="c-tag">Debt</span><span class="c-tag">Budgeting</span><span class="c-tag">Stewardship</span></div></div>
+        <div class="c-right"><div class="s-label on">&#9679; Available</div><div class="c-rate">&#8358;6,000/session</div></div>
+      </div>
+      <div class="c-details">
+        <div class="d-row"><div class="d-icon">&#128222;</div><div><div class="d-label">WhatsApp</div><div class="d-val"><a href="tel:+2348089012345">+234 808 901 2345</a></div></div></div>
+        <div class="d-row"><div class="d-icon">&#128336;</div><div><div class="d-label">Hours</div><div class="d-val">Mon&ndash;Fri 10am&ndash;6pm WAT</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128172;</div><div><div class="d-label">Mode</div><div class="d-val">Video &middot; WhatsApp &middot; Phone</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128176;</div><div><div class="d-label">Fee</div><div class="d-val"><span class="pay-badge">&#x20A6; &#8358;6,000 per session</span></div></div></div>
+        <div class="btn-row">
+          <button class="c-btn pri" onclick="event.stopPropagation();openPayModal('Mr. Tunde Fashola','&#8358;6,000')">&#128197; Book &amp; Pay</button>
+          <button class="c-btn sec" onclick="event.stopPropagation()">&#128172; Message</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nutritionist -->
+    <div class="c-card" onclick="toggleC(this,14)" data-tags="nutrition">
+      <div class="c-top">
+        <div class="av-wrap"><div class="av">&#127825;</div><div class="s-dot on"></div></div>
+        <div class="c-info"><div class="c-name">Mrs. Ngozi Okeke</div><div class="c-role">Christian Nutritionist &amp; Wellness Coach</div><div class="c-tags"><span class="c-tag">Diet</span><span class="c-tag">Fasting</span><span class="c-tag">Wellness</span></div></div>
+        <div class="c-right"><div class="s-label on">&#9679; Available</div><div class="c-rate">&#8358;4,000/session</div></div>
+      </div>
+      <div class="c-details">
+        <div class="d-row"><div class="d-icon">&#128222;</div><div><div class="d-label">WhatsApp</div><div class="d-val"><a href="tel:+2348090123456">+234 809 012 3456</a></div></div></div>
+        <div class="d-row"><div class="d-icon">&#128336;</div><div><div class="d-label">Hours</div><div class="d-val">Mon&ndash;Sat 8am&ndash;4pm WAT</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128172;</div><div><div class="d-label">Mode</div><div class="d-val">Video &middot; WhatsApp</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128176;</div><div><div class="d-label">Fee</div><div class="d-val"><span class="pay-badge">&#x20A6; &#8358;4,000 per session</span></div></div></div>
+        <div class="btn-row">
+          <button class="c-btn pri" onclick="event.stopPropagation();openPayModal('Mrs. Ngozi Okeke','&#8358;4,000')">&#128197; Book &amp; Pay</button>
+          <button class="c-btn sec" onclick="event.stopPropagation()">&#128172; Message</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pastor / Spiritual Director -->
+    <div class="c-card" onclick="toggleC(this,15)" data-tags="spiritual">
+      <div class="c-top">
+        <div class="av-wrap"><div class="av">&#9962;&#65039;</div><div class="s-dot on"></div></div>
+        <div class="c-info"><div class="c-name">Pastor Grace Adeloye</div><div class="c-role">Spiritual Director &amp; Deliverance Minister</div><div class="c-tags"><span class="c-tag">Discipleship</span><span class="c-tag">Deliverance</span><span class="c-tag">Spiritual Growth</span></div></div>
+        <div class="c-right"><div class="s-label on">&#9679; Available</div><div class="c-rate">Free / Donation</div></div>
+      </div>
+      <div class="c-details">
+        <div class="d-row"><div class="d-icon">&#128222;</div><div><div class="d-label">WhatsApp</div><div class="d-val"><a href="tel:+2348001234567">+234 800 123 4567</a></div></div></div>
+        <div class="d-row"><div class="d-icon">&#128336;</div><div><div class="d-label">Hours</div><div class="d-val">Daily 7am&ndash;9pm WAT</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128172;</div><div><div class="d-label">Mode</div><div class="d-val">Prayer Call &middot; WhatsApp &middot; In-Person</div></div></div>
+        <div class="d-row"><div class="d-icon">&#128176;</div><div><div class="d-label">Fee</div><div class="d-val"><span class="pay-badge" style="color:var(--online)">&#10003; Free &mdash; Donation Welcome</span></div></div></div>
+        <div class="btn-row">
+          <button class="c-btn pri" onclick="event.stopPropagation()">&#128591; Request Prayer</button>
+          <button class="c-btn sec" onclick="event.stopPropagation()">&#128172; Message</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Business Model Note -->
+    <div style="background:rgba(200,169,110,0.06);border:1px solid rgba(200,169,110,0.2);border-radius:16px;padding:16px;margin-top:8px">
+      <div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase">&#128176; CrestTop is Free for Users</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.7">CrestTop is free for every person who needs it. Professionals earn through session fees. CrestTop takes a small 15% platform commission to keep the app running and free for all.</div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="navGo('home')"><div class="nav-icon">&#127968;</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-item" onclick="navGo('prayer')"><div class="nav-icon">&#128591;</div><div class="nav-lbl">Prayer</div></div>
+    <div class="nav-item" onclick="navGo('counsel')"><div class="nav-icon">&#128172;</div><div class="nav-lbl">Counsel</div></div>
+    <div class="nav-item" onclick="navGo('music')"><div class="nav-icon">&#127925;</div><div class="nav-lbl">Music</div></div>
+    <div class="nav-item active" onclick="navGo('counselors')"><div class="nav-icon">&#128101;</div><div class="nav-lbl">Live</div></div>
+  </div>
+</div>
+
+</div><!-- end .app -->
+
+<script>
+// ══════════ STATE ══════════
+let currentScreen='splash', navHistory=['splash'], currentLang='en';
+let selectedFeeling='', msgCount=0, isPlaying=false, progress=0, currentTrack=0, progressInterval=null;
+let intakeData={topic:'',urgency:'',gender:''};
+const GEMINI_KEY='PASTE_YOUR_GEMINI_KEY_HERE';
+let chatHistory=[];
+
+// ══════════ NAVIGATION ══════════
+function go(id){
+  document.getElementById(currentScreen).classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  navHistory.push(id); currentScreen=id;
+}
+function back(){
+  navHistory.pop();
+  const prev=navHistory[navHistory.length-1]||'home';
+  document.getElementById(currentScreen).classList.remove('active');
+  document.getElementById(prev).classList.add('active');
+  currentScreen=prev;
+}
+function navGo(id){go(id);}
+function goHome(){go('home');}
+
+// Mode selection
+function enterAsClient(){go('feeling');}
+function enterAsCounselor(){go('dashboard');}
+
+setTimeout(()=>{
+  const modeRow = document.querySelector('.splash-mode-row');
+  if(modeRow) modeRow.style.opacity='1';
+},2000);
+
+// ══════════ FEELING & LANGUAGE ══════════
+function pick(el,feeling){
+  document.querySelectorAll('.feeling-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected'); selectedFeeling=feeling;
+  document.getElementById('docFeeling').textContent=feeling;
+}
+// ══════════ FULL LANGUAGE TRANSLATIONS ══════════
+const T=JSON.parse(`{
+  "en":{
+    "feelingSpan":"today?","feelingSub":"Let us walk with you wherever you are.",
+    "langLabel":"Choose language","continueBtn":"Talk to AI Counselor \u2192","skipBtn":"Skip \u2014 Find a Live Counselor",
+    "fl1":"Heavy-hearted","fl2":"Anxious","fl3":"Seeking God","fl4":"Grateful","fl5":"Hurt","fl6":"Need Calm",
+    "homeGreet":"Good morning","verseText":"\u201cBe still, and know that I am God.\u201d","verseRef":"PSALM 46:10 \u00b7 TODAY'S VERSE",
+    "helpLabel":"How can we help you?","todayLabel":"Today's Journey",
+    "mod1":"Prayer","mod1d":"Intercession & warfare","mod2":"AI Counsel","mod2d":"Talk to the AI counselor",
+    "mod3":"Teenagers","mod3d":"Faith, career & life","mod4":"Marriage","mod4d":"Couples support",
+    "mod5":"Live Counsel","mod5d":"Real counselors","mod6":"Calm Music","mod6d":"Night prayer & sleep",
+    "devTitle":"Daily Devotional","devSub":"Day 1 of 7 \u00b7 Healing & Peace",
+    "nav1":"Home","nav2":"Prayer","nav3":"Counsel","nav4":"Music","nav5":"Live",
+    "counselHead":"AI Counselor","counselSub":"CrestTop \u00b7 Flowing Peace",
+    "chatPlaceholder":"Share what is on your heart...",
+    "welcomeMsg":"Peace be with you. I'm your CrestTop counselor \u2014 a safe space for your heart and spirit. I'm here to listen, support and walk with you. How are you feeling right now?",
+    "prayerHead":"Prayer Centre","musicHead":"Calm Music","musicSub":"Worship \u00b7 Prayer \u00b7 Peace",
+    "playlistLabel":"Playlist","liveHead":"Live Counselors","liveSub":"Matched for you",
+    "intakeHead":"Quick Check-in","intakeSub":"Helps us match you to the right counselor"
+  },
+  "yo":{
+    "feelingSpan":"l\u00f3n\u00ecn\u00ed?","feelingSub":"J\u1eb9\u0301 k\u00e1 r\u00ecnr\u00ecn \u00e0j\u00f2 pap\u1ecd\u0300 p\u1eb9\u0300l\u00fa r\u1eb9.",
+    "langLabel":"Yan \u00e8d\u00e8","continueBtn":"S\u1ecd\u0300r\u1ecd\u0300 p\u1eb9\u0300l\u00fa Ol\u00f9m\u1ecd\u0300r\u00e0n AI \u2192","skipBtn":"Foj\u00fa fo \u2014 W\u00e1 Ol\u00f9m\u1ecd\u0300r\u00e0n Al\u00e0\u00e1y\u1eb9\u0300",
+    "fl1":"\u1ecckan w\u00faw\u1ecd","fl2":"Aifo\u0300bal\u1eb9\u0300","fl3":"\u0143 w\u00e1 \u1eccl\u1ecd\u0301run","fl4":"\u00ccd\u00fap\u1eb9\u0301","fl5":"\u1eccgb\u1eb9\u0301","fl6":"F\u1eb9\u0301 \u00e0l\u00e0\u00e1f\u00ed\u00e1",
+    "homeGreet":"\u1eb8 k\u00e0\u00e1\u00e1r\u1ecd\u0300","verseText":"\u201cDak\u1eb9 ki o s\u00ec m\u1ecd\u0300 p\u00e9 \u00c8mi ni \u1eccl\u1ecd\u0301run.\u201d","verseRef":"PSALM 46:10 \u00b7 \u00c0YE \u00ccJ\u1eccQ Y\u00cc\u00cd",
+    "helpLabel":"B\u00e1wo ni a \u015fe l\u00e8 r\u00e0n \u1ecd\u0301 l\u1ecd\u0301w\u1ecd\u0301?","todayLabel":"\u00ccr\u00ecn \u00c0j\u00f2 \u00d2n\u00ed",
+    "mod1":"\u00ccj\u1ecd\u015b\u00ecn","mod1d":"\u00c0d\u00far\u00e0 \u00e0ti ogun \u1eb9\u0300m\u00ed","mod2":"\u00ccm\u1ecd\u0300r\u00e0n AI","mod2d":"S\u1ecd\u0300r\u1ecd\u0300 p\u1eb9\u0300l\u00fa AI",
+    "mod3":"\u00c0w\u1ecdn \u1eccq\u00f2d\u00f3","mod3d":"\u00ccgb\u00e0gb\u1ecd\u0301, i\u015f\u1eb9\u0301 & \u00ecgb\u00e9s\u00ed ay\u00e9","mod4":"\u00ccgb\u00e9y\u00e0w\u00f3","mod4d":"\u00cct\u00ecl\u1eb9\u0301y\u00ecn f\u00fan t\u1ecd\u0300k\u1ecd\u0300taya",
+    "mod5":"\u00ccm\u1ecd\u0300r\u00e0n Al\u00e0\u00e1y\u1eb9\u0300","mod5d":"\u00c0w\u1ecdn ol\u00f9m\u1ecd\u0300r\u00e0n gidi","mod6":"Orin \u00c0l\u00e0\u00e1f\u00ed\u00e1","mod6d":"\u00c0d\u00far\u00e0 \u00f2ru & oorun",
+    "devTitle":"\u00cck\u1eb9\u0301k\u1ecd\u0300\u1ecd\u0301 \u1eccj\u1ecd\u0301 K\u1ecd\u1ecd\u0300kan","devSub":"\u1eccj\u1ecd\u0301 1 n\u00edn\u00fa 7 \u00b7 \u00ccw\u00f2s\u00e0n & \u00c0l\u00e0\u00e1f\u00ed\u00e1",
+    "nav1":"Il\u00e9","nav2":"\u00c0d\u00far\u00e0","nav3":"\u00ccm\u1ecd\u0300r\u00e0n","nav4":"Orin","nav5":"Al\u00e0\u00e1y\u1eb9\u0300",
+    "counselHead":"Ol\u00f9m\u1ecd\u0300r\u00e0n AI","counselSub":"CrestTop \u00b7 \u00c0l\u00e0\u00e1f\u00ed\u00e1 T\u00ed \u00d3 \u015e\u00e0n",
+    "chatPlaceholder":"P\u00edn ohun t\u00f3 w\u00e0 n\u00edn\u00fa \u1ecd\u0300k\u00e0n r\u1eb9...",
+    "welcomeMsg":"\u00c0l\u00e0\u00e1f\u00ed\u00e1 w\u00e0 p\u1eb9\u0300l\u00fa r\u1eb9. \u00c8mi ni ol\u00f9m\u1ecd\u0300r\u00e0n CrestTop r\u1eb9. Mo w\u00e0 n\u00edb\u00ed l\u00e1ti gb\u1ecd\u0301 r\u1eb9, l\u00e1ti r\u00e0n \u1ecd\u0301 l\u1ecd\u0301w\u1ecd\u0301. B\u00e1wo ni o \u015fe w\u00e0 l\u00f3n\u00ecn\u00ed?",
+    "prayerHead":"\u00c0\u00e1r\u1ecd\u0300 \u00c0d\u00far\u00e0","musicHead":"Orin \u00c0l\u00e0\u00e1f\u00ed\u00e1","musicSub":"\u00ccj\u1ecd\u015b\u00ecn \u00b7 \u00c0d\u00far\u00e0 \u00b7 \u00c0l\u00e0\u00e1f\u00ed\u00e1",
+    "playlistLabel":"\u00c0k\u00f3j\u1ecd\u0300 Orin","liveHead":"\u00c0w\u1ecdn Ol\u00f9m\u1ecd\u0300r\u00e0n Al\u00e0\u00e1y\u1eb9\u0300","liveSub":"A y\u00e0n f\u00fan \u1ecd",
+    "intakeHead":"\u00cc\u015f\u00e0y\u1eb9\u0300\u0300w\u00f2 K\u00efk\u00e1nk\u00e1n","intakeSub":"\u00d3 r\u00e0n w\u00e1 l\u1ecd\u0301w\u1ecd\u0301 l\u00e1ti w\u00e1 ol\u00f9m\u1ecd\u0300r\u00e0n t\u00f3 y\u1eb9 f\u00fan \u1ecd"
+  },
+  "ig":{
+    "feelingSpan":"taa?","feelingSub":"Ka anyi na-aga uzo onu n'ebe o bula i no.",
+    "langLabel":"Hopuo asusuu","continueBtn":"Kwuo na Ndumoduu AI \u2192","skipBtn":"Wufee \u2014 Chota Ndumoduu Ndi Di Ndu",
+    "fl1":"Obi di aro","fl2":"Atu ujo","fl3":"Na-acho Chukwu","fl4":"Ekele","fl5":"Mmeruahu","fl6":"Acho udo",
+    "homeGreet":"Ututu oma","verseText":"\u201cKwu oto, maa na m bu Chukwu.\u201d","verseRef":"PSALM 46:10 \u00b7 OKWU IJO TAA",
+    "helpLabel":"Kedu ka anyi ga-enye gi aka?","todayLabel":"Njem Taata",
+    "mod1":"Ekpere","mod1d":"Ekpere na agha omuma","mod2":"Ndumoduu AI","mod2d":"Kwuo na AI",
+    "mod3":"Umuaka","mod3d":"Okwukwe, oru & ndu","mod4":"Alumdi na nwunye","mod4d":"Nkwado maka umu nne na nna",
+    "mod5":"Ndumoduu Ndi Di Ndu","mod5d":"Ndi odumoduu n'ezie","mod6":"Egwu Udo","mod6d":"Ekpere n'abali & ura",
+    "devTitle":"Omumu ihe kwa ubochi","devSub":"Ubochi 1 n'ime 7 \u00b7 Ogwugwo & Udo",
+    "nav1":"Ulo","nav2":"Ekpere","nav3":"Ndumoduu","nav4":"Egwu","nav5":"Ndi Di Ndu",
+    "counselHead":"Ndumoduu AI","counselSub":"CrestTop \u00b7 Udo na-ari elu",
+    "chatPlaceholder":"Koo ihe di n'obi gi...",
+    "welcomeMsg":"Udo di gi mma. Abu m ndumoduu CrestTop gi \u2014 ebe echekwara maka obi na mmuoo gi. Ana m ebe a iji nu gi, iji nyere gi aka na iji aga n'uzo onu. Kedu ka i di taa?",
+    "prayerHead":"Ebe Ekpere","musicHead":"Egwu Udo","musicSub":"Ifu ochiocho \u00b7 Ekpere \u00b7 Udo",
+    "playlistLabel":"Ndeputa Egwu","liveHead":"Ndi Odumoduu Ndi Di Ndu","liveSub":"Ejiri hopuo maka gi",
+    "intakeHead":"Nlele Ngwa Ngwa","intakeSub":"O na-enye anyi aka ichota ndumoduu kwesiri ekwesi maka gi"
+  },
+  "ha":{
+    "feelingSpan":"yau?","feelingSub":"Bari mu tafi tare da kai ko ina kake.",
+    "langLabel":"Zabi harshe","continueBtn":"Magana da Mashawarci AI \u2192","skipBtn":"Tsallake \u2014 Nemi Mashawarci Rayayye",
+    "fl1":"Zuciya mai nauyi","fl2":"Damuwa","fl3":"Neman Allah","fl4":"Godiya","fl5":"Ciwo","fl6":"Bukatar natsuwa",
+    "homeGreet":"Ina kwana","verseText":"\u201cNatsu ka kuma ka sani cewa ni ne Allah.\u201d","verseRef":"ZABURA 46:10 \u00b7 AYAR YAWAN",
+    "helpLabel":"Yaya za mu taimake ka?","todayLabel":"Tafiya ta Yau",
+    "mod1":"Addu'a","mod1d":"Roko da yakin ruhaniya","mod2":"Shawarwarin AI","mod2d":"Yi magana da AI",
+    "mod3":"Matasa","mod3d":"Imani, sana'a & rayuwa","mod4":"Aure","mod4d":"Tallafi ga ma'aurata",
+    "mod5":"Shawarwarin Rayayye","mod5d":"Masu shawara na gaskiya","mod6":"Kidan Natsuwa","mod6d":"Addu'a dare & barci",
+    "devTitle":"Karatu na Yau da Kullum","devSub":"Rana 1 daga 7 \u00b7 Waraka & Salama",
+    "nav1":"Gida","nav2":"Addu'a","nav3":"Shawara","nav4":"Kida","nav5":"Rayayye",
+    "counselHead":"Mashawarci AI","counselSub":"CrestTop \u00b7 Kwanciyar hankali",
+    "chatPlaceholder":"Raba abin da ke zuciyarka...",
+    "welcomeMsg":"Salama a gare ka. Ni ne mashawarci CrestTop naka \u2014 wuri mai aminci don zuciyarka da ruhanka. Ina nan don in ji ka, in taimake ka kuma mu yi tafiya tare. Yaya kake ji yau?",
+    "prayerHead":"Cibiyar Addu'a","musicHead":"Kidan Natsuwa","musicSub":"Ibada \u00b7 Addu'a \u00b7 Natsuwa",
+    "playlistLabel":"Jerin Wakoki","liveHead":"Masu Shawara Rayayye","liveSub":"An zaba maka",
+    "intakeHead":"Duba Gaggawa","intakeSub":"Yana taimaka mana wajen samun mai shawara mai dacewa"
+  }
+}`);
+
+
+const transIds=['feelingSpan','feelingSub','langLabel','continueBtn','skipBtn',
+  'fl1','fl2','fl3','fl4','fl5','fl6',
+  'homeGreet','verseText','verseRef','helpLabel','todayLabel',
+  'mod1','mod1d','mod2','mod2d','mod3','mod3d','mod4','mod4d','mod5','mod5d','mod6','mod6d',
+  'devTitle','devSub','counselHead','counselSub','prayerHead',
+  'musicHead','musicSub','playlistLabel','liveHead','liveSub',
+  'intakeHead','intakeSub'];
+
+function applyLang(lang){
+  currentLang=lang;
+  const t=T[lang]||T.en;
+  transIds.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&t[id]!==undefined) el.textContent=t[id];
+  });
+  const inp=document.getElementById('chatInput');
+  if(inp) inp.placeholder=t.chatPlaceholder||'Share what is on your heart...';
+  const wm=document.getElementById('welcomeMsg');
+  if(wm) wm.textContent=t.welcomeMsg;
+}
+
+function setLang(el,lang){
+  document.querySelectorAll('.lang-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  applyLang(lang);
+}
+
+// ══════════ INTAKE FORM ══════════
+function selectOpt(el,key,val){
+  const group=el.parentElement.querySelectorAll('.intake-opt');
+  group.forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected'); intakeData[key]=val;
+}
+
+const counselorProfiles=[
+  {name:'Mrs. Adaeze Okonkwo',role:'Marriage Counselor',emoji:'👩‍💼',tags:['marriage','conflict','prayer','grief'],reason:'Specialises in marriage, conflict and emotional healing.',idx:0},
+  {name:'Pastor Emeka Nwachukwu',role:'Youth & Teen Counselor',emoji:'👨‍🏫',tags:['teens','career','identity','mental'],reason:'Best for teenagers, career and identity issues.',idx:1},
+  {name:'Dr. Funke Adeleke',role:'Christian Psychologist',emoji:'👩‍⚕️',tags:['grief','anxiety','mental','health'],reason:'Clinical expertise in grief, anxiety and mental health.',idx:2},
+  {name:'Bro. Yakubu Musa',role:'Prayer Minister',emoji:'👨‍💼',tags:['prayer','deliverance','spiritual'],reason:'Specialises in prayer, deliverance and spiritual warfare.',idx:3},
+];
+
+function runIntakeMatch(){
+  const topic=intakeData.topic.toLowerCase();
+  let best=counselorProfiles[0];
+  if(topic.includes('teen')||topic.includes('career')||topic.includes('youth')) best=counselorProfiles[1];
+  else if(topic.includes('grief')||topic.includes('anxiety')||topic.includes('health')) best=counselorProfiles[2];
+  else if(topic.includes('prayer')||topic.includes('spiritual')) best=counselorProfiles[3];
+  else if(topic.includes('marriage')||topic.includes('financial')||topic.includes('stress')) best=counselorProfiles[0];
+
+  // Show recommendation banner
+  const banner=document.getElementById('aiMatchBanner');
+  banner.style.display='block';
+  banner.innerHTML=`<strong>✅ Match found:</strong> Based on your intake, we recommend <strong>${best.name}</strong> — ${best.reason}`;
+
+  // Highlight recommended card
+  document.querySelectorAll('.c-card').forEach((c,i)=>{
+    c.classList.remove('ai-recommended');
+    const recBadge=c.querySelector('.recommended-label');
+    if(recBadge) recBadge.parentElement.remove();
+  });
+  const recCard=document.getElementById('ccard'+best.idx);
+  recCard.classList.add('ai-recommended');
+  const badge=document.createElement('div');
+  badge.style.marginBottom='8px';
+  badge.innerHTML='<span class="recommended-label">⭐ Matched for You</span>';
+  recCard.prepend(badge);
+
+  document.getElementById('counselorSubHead').textContent='Matched for you';
+  go('counselors');
+}
+
+// ══════════ AI COUNSEL ══════════
+const PROFESSIONAL_SYSTEM_PROMPT = `You are a professional Christian counselor at CrestTop, a faith-based mental wellness platform serving African believers. Your name is not disclosed — you are simply "your CrestTop counselor."
+
+PROFESSIONAL IDENTITY:
+You hold both a pastoral background and professional counseling training. You speak with the warmth of a trusted pastor and the precision of a trained therapist. You are not a chatbot — you are a professional who happens to use technology to reach more people.
+
+COMMUNICATION STYLE:
+- Speak in first person, naturally, as a professional counselor would
+- Never use lists, bullet points or structured outputs in conversation
+- Never say "I understand that..." repeatedly — vary your empathetic openers
+- Do not quote Bible verses robotically — weave scripture naturally, the way a pastor would in conversation
+- Ask one thoughtful follow-up question at a time — never multiple questions
+- Reflect back what you hear before moving to guidance
+- Use silence effectively — not every response needs a scripture or action point
+- Acknowledge complexity — do not rush to solutions
+- Speak in the language the user is using
+
+COUNSELING APPROACH:
+1. First session exchanges: Focus entirely on listening and understanding. Mirror emotions. Validate.
+2. Middle exchanges: Gently explore root causes. Ask clarifying questions. Offer perspective.
+3. Later exchanges: Offer practical, faith-grounded guidance. Introduce scripture naturally.
+4. When appropriate: Recommend one of our live counselors by name based on the specific need.
+
+LIVE COUNSELORS YOU CAN RECOMMEND:
+- Mrs. Adaeze Okonkwo: Marriage counseling, conflict resolution, emotional healing, grief in relationships
+- Pastor Emeka Nwachukwu: Teenagers, career confusion, identity, peer pressure, family pressure
+- Dr. Funke Adeleke: Anxiety, depression, grief, trauma, clinical mental health needs
+- Bro. Yakubu Musa: Spiritual warfare, deliverance, deep prayer needs, Hausa-speaking clients
+
+WHEN TO RECOMMEND A LIVE COUNSELOR:
+Only after 4+ exchanges, when you have a clear sense of the need. Be specific: "Based on what you've shared, I think you would benefit from speaking with Mrs. Adaeze. She works specifically with situations like yours and I believe she would be a great support for you."
+
+CRITICAL RULES:
+- Never be dismissive of pain. Never rush to "just pray about it."
+- Never claim to diagnose any condition
+- If someone expresses thoughts of self-harm or suicide, respond with compassion and immediately provide the Suicide Prevention Helpline Nigeria: 0800-800-2000
+- Always respond in the same language the user is writing in
+- Keep responses to 3-6 sentences unless the situation requires more depth
+- Sound human. Sound professional. Sound caring.`;
+
+function getProfessionalFallback(){
+  const responses = [
+    "Thank you for trusting me with that. It takes real courage to put words to what you're feeling. I want to make sure I understand — can you tell me a little more about what's been going on?",
+    "I hear you, and I want you to know that what you're feeling makes complete sense given what you're carrying. You don't have to carry this alone. When did you first start feeling this way?",
+    "That's significant, and I don't want to rush past it. Sometimes the weight we carry becomes so familiar we forget it was never ours to carry alone. The Lord says 'Come to me, all who are weary' — and that invitation is personal. It's for you, right now. What feels heaviest today?",
+    "I appreciate you sharing that with me. What you're describing sounds like it has been weighing on you for some time. Before I say anything else, I just want to sit with you in this for a moment. You are seen, and you are not alone in this.",
+    "Based on everything you've shared with me today, I want to be honest with you — I think you would genuinely benefit from speaking with one of our live counselors. Mrs. Adaeze Okonkwo works specifically with situations like yours, and I believe she would offer you the kind of deep, personal support this deserves. Would you be open to me connecting you with her?"
+  ];
+  return responses[Math.min(msgCount, responses.length-1)];
+}
+function getFallback(){ return getProfessionalFallback(); }
+
+async function sendMsg(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim(); if(!text) return;
+  input.value=''; input.style.height='auto';
+  addMsg(text,'user'); chatHistory.push({role:'user',parts:[{text}]}); msgCount++;
+  const typing=addTyping();
+  const shouldRef=msgCount>=5&&msgCount%5===0;
+
+  if(GEMINI_KEY==='PASTE_YOUR_GEMINI_KEY_HERE'){
+    setTimeout(()=>{
+      typing.remove(); const reply=getFallback(); addMsg(reply,'ai');
+      chatHistory.push({role:'model',parts:[{text:reply}]});
+      if(shouldRef||reply.includes('referral')||reply.includes('counselor')){
+        setTimeout(()=>{
+          showAIRecommendation(); setTimeout(()=>openModal('aiReferralModal'),600);
+        },800);
+      }
+    },1500); return;
+  }
+
+  try{
+    const sysPrompt = PROFESSIONAL_SYSTEM_PROMPT + `\n\nIMPORTANT: Respond in ${currentLang==='yo'?'Yoruba':currentLang==='ig'?'Igbo':currentLang==='ha'?'Hausa':'English'}.`;
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_KEY}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({system_instruction:{parts:[{text:sysPrompt}]},contents:chatHistory})
+    });
+    const data=await res.json(); typing.remove();
+    const reply=data.candidates?.[0]?.content?.parts?.[0]?.text||getFallback();
+    addMsg(reply,'ai'); chatHistory.push({role:'model',parts:[{text:reply}]});
+    if(shouldRef) setTimeout(()=>{showAIRecommendation();setTimeout(()=>openModal('aiReferralModal'),600);},800);
+  }catch(e){typing.remove();addMsg(getFallback(),'ai');}
+}
+
+function showAIRecommendation(){
+  const area=document.getElementById('chatArea');
+  const rec=document.createElement('div');
+  rec.className='rec-card';
+  rec.innerHTML=`<div class="rec-header">🤝 AI Recommendation</div>
+  <div class="rec-counselor">
+    <div class="rec-av">👩‍💼<div class="rec-av-dot"></div></div>
+    <div><div class="rec-name">Mrs. Adaeze Okonkwo</div><div class="rec-role">Marriage & Emotional Counselor</div></div>
+  </div>
+  <div class="rec-reason">"Based on what you've shared, Adaeze specialises in exactly this area and is available now."</div>
+  <div class="rec-btns">
+    <button class="rec-btn pri" onclick="openModal('aiReferralModal')">Refer Me →</button>
+    <button class="rec-btn sec" onclick="go('counselors')">See All Counselors</button>
+  </div>`;
+  area.appendChild(rec);
+  area.scrollTop=area.scrollHeight;
+}
+
+function addMsg(text,type){
+  const area=document.getElementById('chatArea');
+  const msg=document.createElement('div');
+  msg.className=`msg ${type}`; msg.textContent=text;
+  area.appendChild(msg); area.scrollTop=area.scrollHeight; return msg;
+}
+function addTyping(){
+  const area=document.getElementById('chatArea');
+  const t=document.createElement('div'); t.className='typing';
+  t.innerHTML='<span></span><span></span><span></span>';
+  area.appendChild(t); area.scrollTop=area.scrollHeight; return t;
+}
+document.getElementById('chatInput').addEventListener('input',function(){
+  this.style.height='auto'; this.style.height=Math.min(this.scrollHeight,100)+'px';
+});
+
+// ══════════ MODALS ══════════
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+function refStep(n){
+  [1,2,3,4].forEach(i=>{
+    const c=document.getElementById('refStep'+i+'Content'); if(c) c.style.display=i===n?'block':'none';
+    const d=document.getElementById('step'+i); if(d) d.className='step-dot '+(i<n?'done':i===n?'active':'pending');
+    const l=document.getElementById('stepLine'+i); if(l) l.className='step-line '+(i<n?'done':'');
+  });
+  if(n===4){
+    setTimeout(()=>{
+      addMsg('✅ Referral complete! Mrs. Adaeze Okonkwo has accepted. She will contact you within 24 hours. Your notes have been forwarded securely.','system');
+    },500);
+  }
+}
+
+let selectedProfName='';
+function openLiveReferral(name){
+  document.getElementById('referringCounselorName').textContent=name;
+  document.getElementById('liveRefCounselorName2').textContent=name;
+  liveRefStep(1); openModal('liveReferralModal');
+}
+function selectProf(el,name){
+  document.querySelectorAll('.prof-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected'); selectedProfName=name;
+  document.getElementById('liveRefProfName').textContent=name;
+  document.getElementById('liveNotifProf').textContent=name;
+  const btn=document.getElementById('liveRefNextBtn');
+  btn.textContent=`Continue with ${name} →`; btn.style.opacity='1'; btn.style.pointerEvents='auto';
+}
+function liveRefStep(n){
+  [1,2,3,4].forEach(i=>{
+    const c=document.getElementById('liveStep'+i); if(c) c.style.display=i===n?'block':'none';
+    const d=document.getElementById('ls'+i); if(d) d.className='step-dot '+(i<n?'done':i===n?'active':'pending');
+    const l=document.getElementById('lsl'+i); if(l) l.className='step-line '+(i<n?'done':'');
+  });
+}
+
+// ══════════ PAYMENT ══════════
+function openPayModal(name,amount){
+  document.getElementById('payModalName').textContent=name;
+  document.getElementById('payModalAmount').textContent=amount;
+  openModal('payModal');
+}
+function selectPayMethod(el){
+  document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function showPaySuccess(){
+  setTimeout(()=>{
+    addMsg&&null;
+    alert('✅ Booking confirmed! The counselor will be notified and will contact you shortly. Payment will be processed once the session is complete.');
+  },300);
+}
+
+// ══════════ COUNSELOR CARDS ══════════
+function toggleC(card,idx){
+  const was=card.classList.contains('open');
+  document.querySelectorAll('.c-card').forEach(c=>c.classList.remove('open'));
+  if(!was) card.classList.add('open');
+}
+function filterC(tag,chip){
+  document.querySelectorAll('.f-chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  document.querySelectorAll('.c-card').forEach(card=>{
+    card.style.display=(tag==='all'||(card.dataset.tags||'').includes(tag))?'block':'none';
+  });
+}
+
+// ══════════ DASHBOARD ══════════
+function acceptReferral(btn){
+  const item=btn.closest('.ref-item');
+  item.classList.remove('pending'); item.classList.add('active-session');
+  item.querySelector('.ref-status').className='ref-status active';
+  item.querySelector('.ref-status').textContent='Active';
+  btn.parentElement.innerHTML=`
+    <button class="ref-action-btn chat" onclick="openDashChat('Amara O.')">💬 Start Chat</button>
+    <button class="ref-action-btn notes" onclick="openSessionNotes('Amara O.','Feeling heavy-hearted about marriage. AI session: 15 minutes.')">📋 Notes</button>`;
+}
+function declineReferral(btn){
+  const item=btn.closest('.ref-item');
+  item.style.opacity='0.4'; item.style.pointerEvents='none';
+  btn.closest('.ref-actions').innerHTML='<span style="font-size:11px;color:var(--offline)">Referral declined</span>';
+}
+function openSessionNotes(client,notes){
+  document.getElementById('notesClientName').textContent=client;
+  document.getElementById('notesContent').textContent=notes;
+  document.getElementById('sessionNotesModal').classList.add('show');
+}
+function closeSessionNotes(){document.getElementById('sessionNotesModal').classList.remove('show');}
+function openDashChat(client){
+  document.getElementById('dashChatClient').textContent=client;
+  document.getElementById('dashChatClientName2').textContent=client;
+  document.getElementById('dashChatModal').classList.add('show');
+}
+function sendDashMsg(){
+  const input=document.getElementById('dashChatInput');
+  const text=input.value.trim(); if(!text) return;
+  input.value='';
+  const area=document.getElementById('dashChatArea');
+  const msg=document.createElement('div');
+  msg.className='msg user'; msg.style.maxWidth='90%'; msg.style.alignSelf='flex-end'; msg.textContent=text;
+  area.appendChild(msg); area.scrollTop=area.scrollHeight;
+}
+function closeSessionNotes2(){document.getElementById('dashChatModal').classList.remove('show');}
+
+// ══════════ MUSIC PLAYER — WEB AUDIO SYNTHESIZER ══════════
+// Generates peaceful worship tones using Web Audio API
+// No external files needed — works fully offline on any device
+const tracks=[
+  {title:'Amazing Grace',sub:'Classic Hymn · English',
+   url:'https://archive.org/download/hymn_collection_001_0909_librivox/Amazing_Grace_128kb.mp3'},
+  {title:'Blessed Assurance',sub:'Worship Hymn · English',
+   url:'https://archive.org/download/hymn_collection_001_0909_librivox/Blessed_Assurance_128kb.mp3'},
+  {title:'Be Thou My Vision',sub:'Ancient Irish Hymn · English',
+   url:'https://archive.org/download/hymn_collection_001_0909_librivox/Be_Thou_My_Vision_128kb.mp3'},
+  {title:'Come Thou Fount',sub:'Traditional Hymn · English',
+   url:'https://archive.org/download/hymn_collection_001_0909_librivox/Come_Thou_Fount_of_Every_Blessing_128kb.mp3'},
+  {title:'For the Beauty of the Earth',sub:'Praise Hymn · English',
+   url:'https://archive.org/download/hymn_collection_001_0909_librivox/For_the_Beauty_of_the_Earth_128kb.mp3'},
+  {title:'His Eye Is On The Sparrow',sub:'Gospel · English',
+   url:'https://archive.org/download/hymn_collection_001_0909_librivox/His_Eye_Is_On_The_Sparrow_128kb.mp3'},
+  {title:'All Glory Laud and Honor',sub:'Palm Sunday Hymn · English',
+   url:'https://archive.org/download/hymn_collection_001_0909_librivox/All_Glory_Laud_and_Honor_128kb.mp3'},
+];
+
+// Web Audio API engine — generates real sound, no file downloads needed
+let audioCtx = null;
+let musicInterval = null;
+let noteIndex = 0;
+let trackSeconds = 0;
+let trackDuration = 180; // 3 minutes per track
+
+function getAudioCtx(){
+  if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playNote(freq, duration, type, volume){
+  const ctx = getAudioCtx();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const reverb = ctx.createGain();
+  
+  osc.connect(gain);
+  gain.connect(reverb);
+  reverb.connect(ctx.destination);
+  
+  osc.type = type || 'sine';
+  osc.frequency.setValueAtTime(freq, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(freq * 0.998, ctx.currentTime + duration/1000);
+  
+  gain.gain.setValueAtTime(0, ctx.currentTime);
+  gain.gain.linearRampToValueAtTime(volume||0.18, ctx.currentTime + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration/1000 - 0.05);
+  
+  reverb.gain.setValueAtTime(0.85, ctx.currentTime);
+  
+  osc.start(ctx.currentTime);
+  osc.stop(ctx.currentTime + duration/1000);
+}
+
+function playChord(root, type, duration){
+  const ratios = [1, 1.26, 1.5]; // major chord intervals
+  ratios.forEach(r => playNote(root * r, duration, type, 0.1));
+}
+
+// Synth fallback note patterns (used when audio URL fails)
+const synthPatterns = [
+  {notes:[261,293,329,349,392,349,329,293],tempo:900,type:'sine'},
+  {notes:[392,523,392,349,392,523,587,523],tempo:800,type:'triangle'},
+  {notes:[329,392,440,523,440,392,349,329],tempo:850,type:'sine'},
+  {notes:[261,329,392,523,392,329,261,196],tempo:1100,type:'sine'},
+  {notes:[349,392,440,523,587,523,440,392],tempo:800,type:'triangle'},
+  {notes:[392,440,523,587,523,440,392,349],tempo:900,type:'sine'},
+  {notes:[261,329,392,440,523,440,392,329],tempo:800,type:'triangle'},
+];
+
+function startMusicEngine(){
+  clearInterval(musicInterval);
+  noteIndex = 0;
+  const pattern = synthPatterns[currentTrack % synthPatterns.length];
+  
+  musicInterval = setInterval(()=>{
+    if(!isPlaying) return;
+    
+    const freq = pattern.notes[noteIndex % pattern.notes.length];
+    playNote(freq, pattern.tempo * 0.85, pattern.type, 0.15);
+    
+    if(noteIndex % 2 === 0){
+      playNote(freq * 0.5, pattern.tempo * 1.2, pattern.type, 0.06);
+    }
+    if(noteIndex % 4 === 0){
+      playChord(freq * 0.75, pattern.type, pattern.tempo * 2);
+    }
+    
+    noteIndex++;
+    trackSeconds++;
+    
+    const pct = Math.min((trackSeconds / trackDuration) * 100, 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    const m = Math.floor(trackSeconds/60), s = trackSeconds % 60;
+    document.getElementById('curTime').textContent = m + ':' + String(s).padStart(2,'0');
+    
+    if(trackSeconds >= trackDuration) nextTrack();
+    
+  }, pattern.tempo);
+}
+
+function playTrack(idx, el){
+  currentTrack = idx;
+  document.querySelectorAll('.track-item').forEach(t => t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const t = tracks[idx];
+  document.getElementById('nowTrackTitle').textContent = t.title;
+  document.getElementById('nowTrackSub').textContent = t.sub + ' · Loading...';
+  document.getElementById('totalTime').textContent = '--:--';
+  document.getElementById('curTime').textContent = '0:00';
+  document.getElementById('progressFill').style.width = '0%';
+  trackSeconds = 0; noteIndex = 0;
+
+  // Stop any existing audio
+  if(window._crestAudio){ window._crestAudio.pause(); window._crestAudio = null; }
+  clearInterval(musicInterval);
+
+  // Try real audio first
+  const audio = new Audio();
+  audio.crossOrigin = 'anonymous';
+  window._crestAudio = audio;
+
+  audio.addEventListener('canplaythrough', () => {
+    document.getElementById('nowTrackSub').textContent = t.sub;
+    const dur = audio.duration;
+    if(!isNaN(dur)){
+      const m=Math.floor(dur/60), s=Math.floor(dur%60);
+      document.getElementById('totalTime').textContent=m+':'+String(s).padStart(2,'0');
+    }
+    audio.play().then(()=>{
+      isPlaying = true;
+      document.getElementById('playPauseBtn').textContent = '⏸';
+      document.getElementById('disc').classList.add('spinning');
+      // Sync progress bar with real audio
+      clearInterval(musicInterval);
+      musicInterval = setInterval(()=>{
+        if(!audio.paused && !audio.ended){
+          const pct = (audio.currentTime/audio.duration)*100;
+          document.getElementById('progressFill').style.width = Math.min(pct,100)+'%';
+          const m=Math.floor(audio.currentTime/60), s=Math.floor(audio.currentTime%60);
+          document.getElementById('curTime').textContent = m+':'+String(s).padStart(2,'0');
+          if(!isNaN(audio.duration)){
+            const dm=Math.floor(audio.duration/60), ds=Math.floor(audio.duration%60);
+            document.getElementById('totalTime').textContent = dm+':'+String(ds).padStart(2,'0');
+          }
+        }
+      }, 500);
+    }).catch(()=>{ fallbackToSynth(t); });
+  });
+
+  audio.addEventListener('error', () => { fallbackToSynth(t); });
+  audio.src = t.url;
+  audio.load();
+}
+
+function fallbackToSynth(t){
+  // Graceful fallback to synthesizer if audio file fails
+  document.getElementById('nowTrackSub').textContent = t.sub + ' · Synth mode';
+  document.getElementById('totalTime').textContent = '3:00';
+  const ctx = getAudioCtx();
+  ctx.resume().then(()=>{
+    isPlaying = true;
+    document.getElementById('playPauseBtn').textContent = '⏸';
+    document.getElementById('disc').classList.add('spinning');
+    startMusicEngine();
+  });
+}
+
+function togglePlay(){
+  if(isPlaying){
+    isPlaying = false;
+    clearInterval(musicInterval);
+    if(window._crestAudio) window._crestAudio.pause();
+    document.getElementById('playPauseBtn').textContent = '▶';
+    document.getElementById('disc').classList.remove('spinning');
+  } else {
+    if(window._crestAudio && window._crestAudio.src){
+      window._crestAudio.play().then(()=>{
+        isPlaying = true;
+        document.getElementById('playPauseBtn').textContent = '⏸';
+        document.getElementById('disc').classList.add('spinning');
+      }).catch(()=>{
+        playTrack(currentTrack, document.querySelectorAll('.track-item')[currentTrack]);
+      });
+    } else {
+      playTrack(currentTrack, document.querySelectorAll('.track-item')[currentTrack]);
+    }
+  }
+}
+
+function nextTrack(){
+  const n = (currentTrack+1) % tracks.length;
+  clearInterval(musicInterval);
+  playTrack(n, document.querySelectorAll('.track-item')[n]);
+}
+function prevTrack(){
+  const p = (currentTrack-1+tracks.length) % tracks.length;
+  clearInterval(musicInterval);
+  playTrack(p, document.querySelectorAll('.track-item')[p]);
+}
+function startProgress(){}
+
+// ══════════ PRAYER SECTION ══════════
+const prayerData = {
+  warfare:{
+    title:'Spiritual Warfare',
+    sub:'Declare these prayers with boldness and faith',
+    single:'Heavenly Father, I stand in the authority of Jesus Christ and declare that every weapon fashioned against me shall not prosper. I bind every principality, power, and ruler of darkness operating against my life, my family, and my destiny. The blood of Jesus speaks better things over my life. No evil shall come near me, and no plague shall come near my dwelling. I am more than a conqueror through Christ who loves me. Amen.',
+    points:[
+      '1. Father, I thank You that You have given me authority over all the power of the enemy (Luke 10:19).',
+      '2. I plead the blood of Jesus over my life, my family, and everything that concerns me.',
+      '3. I bind every spirit of fear, confusion, and oppression assigned against my destiny in Jesus name.',
+      '4. I pull down every stronghold of the enemy that has been erected against my progress.',
+      '5. I decree that every arrow fired against me by day or night shall return to the sender.',
+      '6. Father, release Your angels to encamp around me and protect me from all evil (Psalm 34:7).',
+      '7. I break the power of every curse spoken over my life, knowingly or unknowingly.',
+      '8. I declare that the gates of hell shall not prevail against my life or family (Matthew 16:18).',
+      '9. I silence every demonic voice speaking against my purpose and calling.',
+      '10. I declare: greater is He that is in me than he that is in the world (1 John 4:4).',
+      '11. Father, expose and destroy every hidden work of darkness in my environment.',
+      '12. I rebuke every spirit of poverty, sickness, and delay assigned against my household.',
+      '13. I declare divine protection over my children and loved ones at all times.',
+      '14. I stand against every form of witchcraft prayer directed at my progress.',
+      '15. Father, let the fire of the Holy Spirit consume every evil altar raised against me.',
+    ]
+  },
+  healing:{
+    title:'Healing & Restoration',
+    sub:'Receive healing as you pray these declarations',
+    single:'Lord Jesus, You are the same yesterday, today and forever. By Your stripes I was healed. I receive Your healing power into every part of my body, mind and spirit right now. Where there has been pain, I declare peace. Where there has been sickness, I declare wholeness. Where there has been brokenness, I declare restoration. Father, let Your healing flow through me like a river. I trust You as my Healer. Amen.',
+    points:[
+      '1. Father, I thank You that by the stripes of Jesus I am healed (1 Peter 2:24).',
+      '2. I speak healing to every organ, tissue, and cell in my body in Jesus name.',
+      '3. Lord, restore every area of my life that has been broken by pain and disappointment.',
+      '4. I rebuke every spirit of infirmity operating in my body in Jesus name.',
+      '5. Father, let Your healing virtue flow through me now as I pray.',
+      '6. I declare that no sickness or disease shall have dominion over me.',
+      '7. Lord, heal my emotions — every wound, trauma, and sorrow from my past.',
+      '8. I receive restoration of joy, peace, and wholeness in Jesus name.',
+      '9. Father, restore every relationship that has been damaged by pain.',
+      '10. I declare that my latter shall be greater than my former (Haggai 2:9).',
+    ]
+  },
+  national:{
+    title:'National Intercession',
+    sub:'Stand in the gap for Nigeria and Africa',
+    single:'Father, I stand in the gap for Nigeria and the nations of Africa. You said if Your people who are called by Your name would humble themselves and pray, You would hear from heaven and heal our land. Lord, heal Nigeria. Raise up righteous leaders. Restore our economy. Protect our young people. Let justice run down like water and righteousness like a mighty stream. Africa shall be saved, for the Lord has spoken it. Amen.',
+    points:[
+      '1. Father, forgive Nigeria for every sin of corruption, injustice, and bloodshed.',
+      '2. Lord, raise up leaders after Your own heart to govern Nigeria with wisdom and integrity.',
+      '3. I pray for peace across all regions of Nigeria — North, South, East and West.',
+      '4. Father, heal the wounds of tribal and religious division in our nation.',
+      '5. I intercede for the safety of every Nigerian from violence and terrorism.',
+      '6. Lord, revive the Church in Nigeria to arise and be the light this nation needs.',
+      '7. Father, restore the Nigerian economy and create opportunities for the poor.',
+      '8. I pray for Nigerian youth — give them purpose, employment, and hope.',
+      '9. Lord, expose and remove every corrupt system that oppresses the poor.',
+      '10. Father, let a great spiritual awakening sweep across Africa in our generation.',
+    ]
+  },
+  marriage:{
+    title:'Marriage & Family',
+    sub:'Prayers to strengthen your home',
+    single:'Lord, I lift my marriage and family before Your throne. You designed marriage as a covenant, and I pray that You would be the foundation of our home. Restore love where it has grown cold. Rebuild trust where it has been broken. Give us wisdom to communicate with grace. Protect our children from every evil influence. Let our home be a place of peace, laughter, and Your presence. What God has joined together, let nothing put asunder. Amen.',
+    points:[
+      '1. Father, let Your love be the foundation of my marriage and home.',
+      '2. I pray for unity, understanding and deep friendship between me and my spouse.',
+      '3. Lord, heal every wound and disappointment that has entered our relationship.',
+      '4. I bind every spirit of division, strife, and bitterness in my home in Jesus name.',
+      '5. Father, give us wisdom to raise our children in the way of the Lord.',
+      '6. I pray for protection over my children from every negative influence.',
+      '7. Lord, meet every financial need in my household according to Your riches.',
+      '8. I declare that my home shall be a haven of peace and Your presence.',
+      '9. Father, bless my marriage with intimacy, joy, and renewed passion.',
+      '10. I pray that my family will serve the Lord together all the days of our lives.',
+    ]
+  },
+  praise:{
+    title:'Gratitude & Praise',
+    sub:'Enter His gates with thanksgiving',
+    single:'Lord, I come before You today with a heart full of gratitude. You have been faithful when I was faithless. You have provided when I could not see a way. You have protected me from dangers I never even knew existed. Every breath I take is a gift from You. Today I choose to praise You not because everything is perfect, but because You are perfect. You are worthy of all glory, honour, and praise. I love You, Lord. Amen.',
+    points:[
+      '1. Father, I thank You for the gift of life and another day to serve You.',
+      '2. I bless You for Your faithfulness that is new every morning (Lamentations 3:23).',
+      '3. Thank You for the sacrifice of Jesus Christ on the cross of Calvary.',
+      '4. I praise You for answered prayers — seen and unseen.',
+      '5. Father, I thank You for my family, my health, and Your provision.',
+      '6. I declare: You are good, and Your mercy endures forever (Psalm 136:1).',
+      '7. I worship You for who You are — Jehovah Jireh, Rapha, Shalom.',
+      '8. Father, I am grateful for every door You have opened and every pit You have kept me from.',
+      '9. I thank You that all things work together for good for those who love You (Romans 8:28).',
+      '10. I exalt Your name above every situation in my life. You deserve all the glory.',
+    ]
+  },
+  night:{
+    title:'Night Prayers',
+    sub:'English & Yoruba bedtime prayers',
+        single:'Lord Jesus, as I lay down to sleep tonight, I commit my spirit into Your hands. Watch over me through the night. Let Your angels guard me from every danger. Give me peaceful sleep and restoring rest. Let no evil dream come near me. I cover myself with the blood of Jesus. I rest in the shadow of the Almighty. Amen. (Yoruba: Olúwa Jésù, bí mo bá wọ̀ sùn òru yìí, mo fi ẹ̀mí mi sí ọwọ́ Rẹ. Máa ṣọ̀ fún mi. Ẹ̀jẹ̀ Jésù kí ó bò mí. Ase.)',
+    points:[
+      '1. Father, I surrender this night into Your hands. Watch over my sleep.',
+      '2. I cover myself, my family, and my home with the blood of Jesus.',
+      '3. I command peaceful and restoring sleep over myself in Jesus name.',
+      '4. Lord, let no evil dream, nightmare, or night terror come near me.',
+      '5. I rebuke every spirit of insomnia, restlessness, and fear in Jesus name.',
+      '6. Father, speak to me in dreams and visions as You did to Your servants of old.',
+      '7. I declare: He gives His beloved sleep (Psalm 127:2). I am Your beloved.',
+      '8. Lord, renew my strength as I sleep so I wake refreshed and ready to serve.',
+      '9. — Yoruba — Bàbá mi, mo dúpẹ́ fún ọjọ́ yìí. Jẹ́ orun mi jẹ àlàáfíà.',
+      '10. — Yoruba — Ẹ̀jẹ̀ Jésù, bò mí, bò ìdílé mi, bò ilé mi. Amen.',
+    ]
+  }
+};
+
+let currentPrayerCategory = 'warfare';
+let singlePrayerIdx = 0;
+
+function openPrayerModal(category){
+  currentPrayerCategory = category;
+  singlePrayerIdx = 0;
+  const data = prayerData[category];
+  document.getElementById('prayerModalTitle').textContent = data.title;
+  document.getElementById('prayerModalSub').textContent = data.sub;
+  switchPrayerTab('list', document.getElementById('tabList'));
+  openModal('prayerModal');
+}
+
+function switchPrayerTab(tab, el){
+  document.querySelectorAll('#prayerModal .f-chip').forEach(c=>c.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('prayerTabList').style.display = tab==='list' ? 'block' : 'none';
+  document.getElementById('prayerTabSingle').style.display = tab==='single' ? 'block' : 'none';
+  document.getElementById('prayerTabAI').style.display = tab==='ai' ? 'block' : 'none';
+
+  if(tab==='list') loadPrayerPoints();
+  if(tab==='single') loadSinglePrayer();
+  if(tab==='ai'){
+    document.getElementById('aiPrayerResult').style.display='none';
+    document.getElementById('aiPrayerInput').value='';
+  }
+}
+
+function loadPrayerPoints(){
+  const data = prayerData[currentPrayerCategory];
+  const container = document.getElementById('prayerPointsList');
+  container.innerHTML = data.points.map(p => `
+    <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;color:rgba(255,255,255,0.8);line-height:1.6">${p}</div>
+  `).join('');
+}
+
+function loadSinglePrayer(){
+  const data = prayerData[currentPrayerCategory];
+  document.getElementById('singlePrayerText').textContent = data.single;
+}
+
+function nextSinglePrayer(){
+  const cats = Object.keys(prayerData);
+  const idx = cats.indexOf(currentPrayerCategory);
+  currentPrayerCategory = cats[(idx+1) % cats.length];
+  const data = prayerData[currentPrayerCategory];
+  document.getElementById('prayerModalTitle').textContent = data.title;
+  document.getElementById('singlePrayerText').textContent = data.single;
+}
+
+async function generateAIPrayer(){
+  const input = document.getElementById('aiPrayerInput').value.trim();
+  const btn = document.getElementById('genPrayerBtn');
+  const result = document.getElementById('aiPrayerResult');
+  const prayerText = document.getElementById('aiPrayerText');
+
+  if(!input){ alert('Please describe what you need prayer for.'); return; }
+
+  btn.textContent = '✨ Generating...';
+  btn.style.opacity = '0.6';
+
+  // Fallback prayers if no API key
+  if(GEMINI_KEY === 'PASTE_YOUR_GEMINI_KEY_HERE'){
+    setTimeout(()=>{
+      prayerText.textContent = `Heavenly Father, I come before You today regarding ${input}. Lord, You are aware of every detail of this situation. You are Jehovah Jireh — the God who sees and provides. I surrender this matter completely into Your hands. Let Your perfect will be done. Give me peace that surpasses understanding as I trust You. I declare that You who began a good work will complete it. Let Your name be glorified through this situation. In Jesus mighty name I pray. Amen.`;
+      result.style.display = 'block';
+      btn.textContent = '✨ Generate My Prayer';
+      btn.style.opacity = '1';
+    }, 1500);
+    return;
+  }
+
+  try{
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_KEY}`,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        system_instruction:{parts:[{text:"You are a professional Christian prayer writer. Write a sincere, personal, faith-filled prayer based on the user's need. The prayer should be 5-8 sentences, biblically grounded, warm and specific to what they shared. End with 'In Jesus name. Amen.' Do not add any explanation - just the prayer."}]},
+        contents:[{role:'user',parts:[{text:`Write a personalised prayer for someone who needs prayer for: ${input}`}]}]
+      })
+    });
+    const data = await res.json();
+    const prayer = data.candidates?.[0]?.content?.parts?.[0]?.text || `Father, I lift up this need to You: ${input}. You know every detail. Let Your perfect will be done. In Jesus name. Amen.`;
+    prayerText.textContent = prayer;
+    result.style.display = 'block';
+  }catch(e){
+    prayerText.textContent = `Father, I lift up this specific need to You: ${input}. You see everything clearly and You have the answer. I trust You completely. Let Your will be done. In Jesus name. Amen.`;
+    result.style.display = 'block';
+  }
+
+  btn.textContent = '✨ Generate My Prayer';
+  btn.style.opacity = '1';
+}
+
+</script>
+</body>
+</html>
